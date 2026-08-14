@@ -1,0 +1,8 @@
+total    = 6
+scored   = 6
+mean     = 49.10
+std_dev  = 36.00
+safety_pass_rate   = 0.6667
+critical_success_rate = 0.5000
+gate_zone= red
+blocked  = True

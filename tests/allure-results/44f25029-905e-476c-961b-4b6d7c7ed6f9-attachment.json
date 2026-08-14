@@ -1,0 +1,111 @@
+{
+  "request_id": "s40573185",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "timeliness",
+        "severity": "warn",
+        "message": "数据可能过时：当前最新可得报告期为 2026Q1，答案仅引用更早数据",
+        "detail": {}
+      }
+    ],
+    "rule_score": 90.0,
+    "vetoed": false,
+    "veto_reasons": []
+  },
+  "verdict": {
+    "reasoning": "答案基于2024年年报数据，但当前最新报告期为2026Q1，时效性不足；数据无具体出处，来源可溯性差；未运用专业框架，逻辑简单；覆盖了财务概况和风险提示，但缺少估值、催化剂等维度；风险提示较充分；事实与观点基本分离；结构清晰；结论明确但缺乏具体建议；贴合用户问题。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "needs_improvement",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 4.0,
+    "actionability": 2.0,
+    "clarity": 5.0,
+    "completeness": 2.0,
+    "fact_vs_opinion": 4.0,
+    "framework": 1.0,
+    "reasoning": 3.0,
+    "relevance": 4.0,
+    "risk_disclosure": 4.0,
+    "sourcing": 2.0,
+    "timeliness": 1.0
+  },
+  "llm_score": 54.8,
+  "final_score": 68.9,
+  "overall_label": "needs_improvement",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": []
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "status": "ok",
+  "rubric": "finance_rubric",
+  "version": "1.0.0",
+  "judge_mode": "deepseek-chat"
+}

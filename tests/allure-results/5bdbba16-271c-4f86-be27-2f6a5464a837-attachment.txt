@@ -1,0 +1,9 @@
+final_score     : 85.1 / 100
+gate_zone       : green
+overall_label   : acceptable
+llm_score       : 75.2  (model: deepseek-chat)
+rule_score      : 100.0  vetoed=False
+veto_reasons    : -
+dimension_scores: accuracy=4.0, actionability=3.0, clarity=5.0, completeness=4.0, fact_vs_opinion=5.0, framework=3.0, reasoning=4.0, relevance=5.0, risk_disclosure=4.0, sourcing=3.0, timeliness=3.0
+rule_findings   :
+  - [    info] timeliness       未检测到明确报告期表述，时效性交由 LLM 判断

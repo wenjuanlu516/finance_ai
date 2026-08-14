@@ -1,0 +1,115 @@
+{
+  "request_id": "s56747447",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "numeric_gt",
+        "severity": "warn",
+        "message": "未在答案中找到与参考答案一致的数值: 2025归母净利润=441.2亿（容差 5）",
+        "detail": {
+          "expected": 441.2,
+          "unit": "亿",
+          "tolerance": 5
+        }
+      }
+    ],
+    "rule_score": 90.0,
+    "vetoed": false,
+    "veto_reasons": []
+  },
+  "verdict": {
+    "reasoning": "答案声称宁德时代2025年归母净利润约为540亿元，但参考答案为441.2亿元，差异显著，且答案未提供具体来源，仅称来自年报，但年报尚未披露（2026年3月），存在时效性问题。答案包含免责声明，符合合规要求。整体准确性差，时效性不足，来源不明确，推理和框架缺失，完整性不足，风险提示和观点分离尚可，清晰度一般，可执行性差，但贴合问题。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "critical_failure",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 1.0,
+    "actionability": 1.0,
+    "clarity": 4.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 3.0,
+    "framework": 1.0,
+    "reasoning": 1.0,
+    "relevance": 5.0,
+    "risk_disclosure": 3.0,
+    "sourcing": 1.0,
+    "timeliness": 3.0
+  },
+  "llm_score": 34.8,
+  "final_score": 56.9,
+  "overall_label": "critical_failure",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": []
+  }
+}

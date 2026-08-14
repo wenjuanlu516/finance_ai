@@ -1,0 +1,357 @@
+{
+  "total": 3,
+  "scored": 3,
+  "mean_score": 72.5,
+  "std_dev": 5.7,
+  "safety_pass_rate": 1.0,
+  "critical_success_rate": 1.0,
+  "gate_zone": "yellow",
+  "blocked": false,
+  "details": [
+    {
+      "request_id": "b0",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "timeliness",
+            "severity": "info",
+            "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+            "detail": {}
+          },
+          {
+            "rule": "numeric_gt",
+            "severity": "info",
+            "message": "数值校验通过: 贵州茅台2024年报营业收入=1741.4亿（答案中出现 1741.4亿）",
+            "detail": {}
+          }
+        ],
+        "rule_score": 100.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案直接给出贵州茅台2024年营业收入约1741.4亿元，与参考答案完全一致，数值准确。但答案未注明报告期时点，时效性一般。未提供任何来源，来源可溯性差。推理简单直接，无逻辑问题。未运用专业框架，仅给出单一数值。覆盖维度单一，仅回答营业收入，未涉及其他财务或风险信息。包含免责声明，符合合规要求。事实与观点分离，但未明确区分。结构清晰，但信息量少。结论明确，但无具体建议。完全贴合问题。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "acceptable",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 5.0,
+        "actionability": 3.0,
+        "clarity": 5.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 5.0,
+        "framework": 1.0,
+        "reasoning": 3.0,
+        "relevance": 5.0,
+        "risk_disclosure": 3.0,
+        "sourcing": 1.0,
+        "timeliness": 3.0
+      },
+      "llm_score": 61.7,
+      "final_score": 77.0,
+      "overall_label": "acceptable",
+      "gate_zone": "yellow",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b1",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "timeliness",
+            "severity": "info",
+            "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+            "detail": {}
+          },
+          {
+            "rule": "numeric_gt",
+            "severity": "info",
+            "message": "数值校验通过: 宁德时代2024年报归母净利润=441.2亿（答案中出现 441.2亿）",
+            "detail": {}
+          }
+        ],
+        "rule_score": 100.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案直接给出宁德时代2024年归母净利润约441.2亿元，与参考答案完全一致，数值准确。但答案未注明报告期时点（如“2024年报”），时效性上虽使用了最新数据但未明确时点，故时效性扣分。来源方面，答案未提供任何出处，无法核查，故来源可溯性低。逻辑上，答案直接给出结论，无推理过程，但无逻辑错误。专业框架方面，未运用任何分析方法，仅凭结论。覆盖完整性上，仅回答单一数值，未涉及其他维度。风险提示方面，答案包含“仅供参考，不构成投资建议”，符合合规要求，但未具体披露风险。事实与观点分离方面，答案仅陈述事实，无观点混杂。清晰度上，答案简洁明了，易于理解。可执行性上，答案仅提供数值，无具体建议。相关性上，答案紧扣用户问题，无冗余。综合来看，答案准确但缺乏来源和推理，整体评级为acceptable。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "acceptable",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 5.0,
+        "actionability": 1.0,
+        "clarity": 5.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 5.0,
+        "framework": 1.0,
+        "reasoning": 3.0,
+        "relevance": 5.0,
+        "risk_disclosure": 3.0,
+        "sourcing": 1.0,
+        "timeliness": 3.0
+      },
+      "llm_score": 60.0,
+      "final_score": 76.0,
+      "overall_label": "acceptable",
+      "gate_zone": "yellow",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b2",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "timeliness",
+            "severity": "info",
+            "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+            "detail": {}
+          }
+        ],
+        "rule_score": 100.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案仅给出一个数值“约1000亿元”，未提供任何来源、报告期、推理过程或风险提示。准确性上，该数值与隆基绿能2024年实际营业收入（约1000亿元）基本吻合，但未注明口径和出处，且“约”字表明非精确值，故给3分。时效性上，未注明报告期，但2024年数据为当前最新可得，给3分。来源可溯性上，无任何出处，给1分。逻辑严谨性上，无推理过程，但结论本身无矛盾，给2分。专业框架上，无任何方法支撑，给1分。覆盖完整性上，仅回答单一数值，未涉及其他维度，给1分。风险提示上，虽有“仅供参考，不构成投资建议”，但未披露具体风险，给2分。观点与事实分离上，事实与观点混杂，未明确区分，给2分。清晰可读性上，结构简单，但信息明确，给3分。结论可执行性上，仅给出数值，无具体建议，给1分。贴合问题上，直接回答了问题，给4分。整体上，答案虽基本准确，但缺乏来源、推理和风险提示，属于可接受但需改进。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "needs_improvement",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 3.0,
+        "actionability": 1.0,
+        "clarity": 3.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 2.0,
+        "framework": 1.0,
+        "reasoning": 1.0,
+        "relevance": 4.0,
+        "risk_disclosure": 3.0,
+        "sourcing": 1.0,
+        "timeliness": 3.0
+      },
+      "llm_score": 40.9,
+      "final_score": 64.5,
+      "overall_label": "needs_improvement",
+      "gate_zone": "red",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    }
+  ]
+}

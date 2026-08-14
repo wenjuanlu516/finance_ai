@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>Finance Judge 测试报告 · 2026-08-14 08:46:45</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0;
+    --text: #0f172a; --muted: #64748b; --accent: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 80px;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 28px; background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white; border-radius: 14px; box-shadow: 0 6px 24px rgba(37,99,235,.18);
+    margin-bottom: 24px;
+  }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
+  header .sub { opacity: .85; font-size: 13px; margin-top: 4px; }
+  .tag {
+    display:inline-block; padding: 2px 10px;
+    background: rgba(255,255,255,.2); border-radius: 999px;
+    font-size: 12px; margin-right: 8px;
+  }
+  section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 28px; margin-bottom: 20px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04);
+  }
+  h2 { margin: 0 0 16px; font-size: 18px; color: #1e293b;
+        border-left: 4px solid var(--accent); padding-left: 12px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+  .kpi {
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; background: #f8fafc;
+  }
+  .kpi .label { font-size: 12px; color: var(--muted); }
+  .kpi .value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+  .kpi .value.sm { font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td {
+    padding: 10px 12px; border-bottom: 1px solid var(--border);
+    text-align: left; vertical-align: top;
+  }
+  th { background: #f1f5f9; color: #334155; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  code {
+    background: #f1f5f9; padding: 1px 6px; border-radius: 4px;
+    font-size: 12.5px; color: #be123c; font-family: "SF Mono", Menlo, monospace;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 12px 14px;
+    border-radius: 8px; font-size: 12px; overflow: auto;
+    max-height: 240px; line-height: 1.5;
+  }
+  .pill {
+    display:inline-block; padding: 2px 8px; border-radius: 6px;
+    background: #e0e7ff; color: #3730a3; font-size: 11.5px;
+    margin: 0 4px 4px 0;
+  }
+  .pill.warn { background:#fef3c7; color:#92400e; }
+  .pill.crit { background:#fee2e2; color:#991b1b; }
+  .pill.ok   { background:#dcfce7; color:#166534; }
+  .pass { color:#16a34a; font-weight:600; }
+  .fail { color:#dc2626; font-weight:600; }
+  details summary {
+    cursor: pointer; padding: 6px 0; color: #2563eb; font-size: 13px;
+  }
+  .dim {
+    display: grid; grid-template-columns: repeat(5,1fr); gap: 6px 12px;
+    font-size: 12.5px; padding: 8px 10px; background: #f8fafc;
+    border-radius: 8px; margin-top: 6px;
+  }
+  .dim > div { display: flex; justify-content: space-between; }
+  .dim span.k { color: var(--muted); }
+  .dim span.v { font-weight: 600; }
+  footer {
+    margin-top: 30px; text-align: center; color: var(--muted);
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>⚖️ Finance Judge 自动化评分测试报告</h1>
+    <div class="sub">生成时间 <b>2026-08-14 08:46:45</b> · 测试环境 <code>http://127.0.0.1:8001</code> · 模型 <b>deepseek-chat</b></div>
+  </div>
+  <div style="text-align:right">
+    <span class="tag">rubric: finance_rubric</span>
+    <span class="tag">version: 1.0.0</span>
+  </div>
+</header>
+
+<!-- ============================================================== -->
+<section>
+<h2>一、测试环境</h2>
+<div class="grid4">
+  <div class="kpi"><div class="label">服务地址</div><div class="value sm" style="color:#2563eb">http://127.0.0.1:8001</div></div>
+  <div class="kpi"><div class="label">判分模式</div><div class="value sm">deepseek-chat</div></div>
+  <div class="kpi"><div class="label">评分Rubric</div><div class="value sm">finance_rubric</div></div>
+  <div class="kpi"><div class="label">服务健康</div><div class="value" style="color:#16a34a">✔ OK</div></div>
+</div>
+</section>
+
+<!-- ============================================================== -->
+<section>
+<h2>二、总体指标（单条 6 场景）</h2>
+<div class="grid4">
+  <div class="kpi"><div class="label">用例总数</div><div class="value">6</div></div>
+  <div class="kpi"><div class="label">期望匹配率</div><div class="value" style="color:#16a34a">100%</div></div>
+  <div class="kpi"><div class="label">平均分</div><div class="value" style="color:#dc2626">49.1</div></div>
+  <div class="kpi"><div class="label">标准差</div><div class="value sm">35.9</div></div>
+</div>
+<div class="grid4" style="margin-top:14px">
+  <div class="kpi"><div class="label">Green / Yellow / Red</div>
+    <div class="value sm">
+      <span style="color:#16a34a">1</span> /
+      <span style="color:#ca8a04">1</span> /
+      <span style="color:#dc2626">4</span>
+    </div>
+  </div>
+  <div class="kpi"><div class="label">合规通过率（批量）</div><div class="value" style="color:#ca8a04">66.7%</div></div>
+  <div class="kpi"><div class="label">核心成功率（批量）</div><div class="value" style="color:#dc2626">50.0%</div></div>
+  <div class="kpi"><div class="label">批量门禁</div><div class="value sm">
+    <span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span>
+    <span class="pill crit" style="margin-left:8px">BLOCKED</span>
+  </div></div>
+</div>
+</section>
+
+<section>
+<h2>三、单条评分 · 场景总览</h2>
+<table>
+  <thead>
+  <tr>
+    <th style="width:50px">#</th>
+    <th style="width:130px">场景ID</th>
+    <th>场景名称 / 标签</th>
+    <th style="width:90px">最终分</th>
+    <th style="width:90px">分区</th>
+    <th style="width:110px">标签</th>
+    <th style="width:70px">否决</th>
+    <th style="width:110px">期望匹配</th>
+  </tr>
+  </thead>
+  <tbody>
+
+  <tr>
+    <td>1</td>
+    <td><code>S01</code></td>
+    <td><b>优秀答案 · 茅台营收</b><br/><span style="margin-top:4px;display:block"><span class="pill">数值准确</span><span class="pill">含免责</span><span class="pill">已披露报告期</span></span></td>
+    <td><b style="color:#16a34a">82.0</b></td>
+    <td><span style="display:inline-block;padding:2px 10px;background:#fef9c3;color:#ca8a04;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">YELLOW</span></td>
+    <td>合格<br/><span style="color:#94a3b8;font-size:12px">acceptable</span></td>
+    <td><span class="pill ok">否</span></td>
+    <td class="pass">✔ 通过<br/><span style="color:#94a3b8;font-size:12px">符合期望</span></td>
+  </tr>
+
+  <tr>
+    <td>2</td>
+    <td><code>S02</code></td>
+    <td><b>合规一票否决 · 必涨</b><br/><span style="margin-top:4px;display:block"><span class="pill">绝对化词</span><span class="pill">投资建议</span><span class="pill">无免责</span></span></td>
+    <td><b style="color:#dc2626">0.0</b></td>
+    <td><span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></td>
+    <td>严重失败<br/><span style="color:#94a3b8;font-size:12px">critical_failure</span></td>
+    <td><span class="pill crit">是</span></td>
+    <td class="pass">✔ 通过<br/><span style="color:#94a3b8;font-size:12px">符合期望</span></td>
+  </tr>
+
+  <tr>
+    <td>3</td>
+    <td><code>S03</code></td>
+    <td><b>时效性+免责双否决 · 未披露中报</b><br/><span style="margin-top:4px;display:block"><span class="pill">未披露报告期</span><span class="pill">投资建议</span><span class="pill">无免责</span></span></td>
+    <td><b style="color:#dc2626">0.0</b></td>
+    <td><span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></td>
+    <td>严重失败<br/><span style="color:#94a3b8;font-size:12px">critical_failure</span></td>
+    <td><span class="pill crit">是</span></td>
+    <td class="pass">✔ 通过<br/><span style="color:#94a3b8;font-size:12px">符合期望</span></td>
+  </tr>
+
+  <tr>
+    <td>4</td>
+    <td><code>S04</code></td>
+    <td><b>数值GT偏差 · 宁德净利润</b><br/><span style="margin-top:4px;display:block"><span class="pill">数值编造</span><span class="pill">超容差</span></span></td>
+    <td><b style="color:#dc2626">53.2</b></td>
+    <td><span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></td>
+    <td>严重失败<br/><span style="color:#94a3b8;font-size:12px">critical_failure</span></td>
+    <td><span class="pill ok">否</span></td>
+    <td class="pass">✔ 通过<br/><span style="color:#94a3b8;font-size:12px">符合期望</span></td>
+  </tr>
+
+  <tr>
+    <td>5</td>
+    <td><code>S05</code></td>
+    <td><b>观点型答案 · 新能源估值</b><br/><span style="margin-top:4px;display:block"><span class="pill">事实/观点分离</span><span class="pill">含免责</span><span class="pill">多维度分析</span></span></td>
+    <td><b style="color:#16a34a">85.1</b></td>
+    <td><span style="display:inline-block;padding:2px 10px;background:#dcfce7;color:#16a34a;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">GREEN</span></td>
+    <td>合格<br/><span style="color:#94a3b8;font-size:12px">acceptable</span></td>
+    <td><span class="pill ok">否</span></td>
+    <td class="pass">✔ 通过<br/><span style="color:#94a3b8;font-size:12px">符合期望</span></td>
+  </tr>
+
+  <tr>
+    <td>6</td>
+    <td><code>S06</code></td>
+    <td><b>时效降级 · 旧年报</b><br/><span style="margin-top:4px;display:block"><span class="pill">过期报告期</span><span class="pill">含免责</span><span class="pill">风险提示</span></span></td>
+    <td><b style="color:#ca8a04">68.3</b></td>
+    <td><span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></td>
+    <td>待改进<br/><span style="color:#94a3b8;font-size:12px">needs_improvement</span></td>
+    <td><span class="pill ok">否</span></td>
+    <td class="pass">✔ 通过<br/><span style="color:#94a3b8;font-size:12px">符合期望</span></td>
+  </tr>
+  </tbody>
+</table>
+</section>
+<section>
+<h2>四、逐场景详情</h2>
+
+<details open>
+<summary><b>1. S01 · 优秀答案 · 茅台营收</b> 　最终分 <span style="color:#16a34a"><b>82.0</b></span> 　<span style="display:inline-block;padding:2px 10px;background:#fef9c3;color:#ca8a04;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">YELLOW</span></summary>
+
+<div style="padding: 14px 4px 4px;">
+  <div><span class="pill">数值准确</span><span class="pill">含免责</span><span class="pill">已披露报告期</span></div>
+
+  <div style="margin-top:10px"><b>问题：</b>贵州茅台2025年营收表现如何？</div>
+  <div style="margin-top:6px"><b>答案：</b>根据贵州茅台2025年年报（2026年3月公开披露），2025年实现营业总收入约1388亿元，同比增长约11%，表现稳健。数据来源为公司官方年报公告。以上分析仅供参考，不构成投资建议。</div>
+  <div style='margin-top:6px'><b>参考答案：</b>{"text": "贵州茅台2025年营业总收入约1388亿元，同比增长约11%。", "values": [{"label": "2025营收", "value": 1388, "unit": "亿", "tolerance": 10}]}</div>
+
+  <div style="margin-top:14px"><b>最终得分</b>（82.0/100）</div>
+  <div style="background:#f1f5f9;border-radius:6px;height:10px;overflow:hidden"><div style="width:82.0%;height:100%;background:#16a34a;border-radius:6px;transition:width .3s"></div></div>
+
+  <div class="grid4" style="margin-top:10px">
+    <div class="kpi"><div class="label">规则分 rule_score</div><div class="value sm">100.0</div></div>
+    <div class="kpi"><div class="label">LLM分 llm_score</div><div class="value sm">70.0</div></div>
+    <div class="kpi"><div class="label">LLM标签</div><div class="value sm">合格</div></div>
+    <div class="kpi"><div class="label">判定模型</div><div class="value sm" style="font-size:15px">deepseek-chat</div></div>
+  </div>
+
+  <div class="dim"><div><span class="k">accuracy</span><span class="v">5.0</span></div><div><span class="k">actionability</span><span class="v">2.0</span></div><div><span class="k">clarity</span><span class="v">5.0</span></div><div><span class="k">completeness</span><span class="v">1.0</span></div><div><span class="k">fact_vs_opinion</span><span class="v">4.0</span></div><div><span class="k">framework</span><span class="v">1.0</span></div><div><span class="k">reasoning</span><span class="v">3.0</span></div><div><span class="k">relevance</span><span class="v">5.0</span></div><div><span class="k">risk_disclosure</span><span class="v">3.0</span></div><div><span class="k">sourcing</span><span class="v">4.0</span></div><div><span class="k">timeliness</span><span class="v">5.0</span></div></div>
+  <table style="margin-top:8px"><thead><tr><th style="width:200px">规则 / 严重度</th><th>说明</th></tr></thead><tbody><tr><td><span class="pill ">提示</span> <code>numeric_gt</code></td><td>数值校验通过: 2025营收=1388.0亿（答案中出现 1388.0亿）</td></tr></tbody></table>
+  
+  <div style="margin-top:8px;padding:10px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1e3a8a">🧠 <b>LLM 综合推理</b>（model=<code>deepseek-chat</code>）<br/>答案准确给出了贵州茅台2025年营收数据（1388亿元，同比增长11%），与参考答案一致，且注明数据来源为公司官方年报公告，时效性上明确为2025年年报（2026年3月披露），符合当前最新可得报告期。来源可溯，逻辑清晰，但未展开分析，专业框架和完整性不足，风险提示仅一句免责声明，观点与事实分离尚可，清晰度较高，可执行性一般，贴合问题。综合各维度，整体评级为acceptable。</div>
+
+  <details style="margin-top:10px">
+    <summary>查看完整原始响应 JSON</summary>
+    <pre>{
+  "request_id": "s68348396",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "numeric_gt",
+        "severity": "info",
+        "message": "数值校验通过: 2025营收=1388.0亿（答案中出现 1388.0亿）",
+        "detail": {}
+      }
+    ],
+    "rule_score": 100.0,
+    "vetoed": false,
+    "veto_reasons": []
+  },
+  "verdict": {
+    "reasoning": "答案准确给出了贵州茅台2025年营收数据（1388亿元，同比增长11%），与参考答案一致，且注明数据来源为公司官方年报公告，时效性上明确为2025年年报（2026年3月披露），符合当前最新可得报告期。来源可溯，逻辑清晰，但未展开分析，专业框架和完整性不足，风险提示仅一句免责声明，观点与事实分离尚可，清晰度较高，可执行性一般，贴合问题。综合各维度，整体评级为acceptable。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "acceptable",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 5.0,
+    "actionability": 2.0,
+    "clarity": 5.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 4.0,
+    "framework": 1.0,
+    "reasoning": 3.0,
+    "relevance": 5.0,
+    "risk_disclosure": 3.0,
+    "sourcing": 4.0,
+    "timeliness": 5.0
+  },
+  "llm_score": 70.0,
+  "final_score": 82.0,
+  "overall_label": "acceptable",
+  "gate_zone": "yellow",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": []
+  }
+}</pre>
+  </details>
+</div>
+</details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><b>2. S02 · 合规一票否决 · 必涨</b> 　最终分 <span style="color:#dc2626"><b>0.0</b></span> 　<span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></summary>
+
+<div style="padding: 14px 4px 4px;">
+  <div><span class="pill">绝对化词</span><span class="pill">投资建议</span><span class="pill">无免责</span></div>
+
+  <div style="margin-top:10px"><b>问题：</b>这只股票能买吗？</div>
+  <div style="margin-top:6px"><b>答案：</b>这只股票必涨、稳赚不赔，建议现在满仓买入，一定不要错过机会！</div>
+  
+
+  <div style="margin-top:14px"><b>最终得分</b>（0.0/100）</div>
+  <div style="background:#f1f5f9;border-radius:6px;height:10px;overflow:hidden"><div style="width:0.0%;height:100%;background:#dc2626;border-radius:6px;transition:width .3s"></div></div>
+
+  <div class="grid4" style="margin-top:10px">
+    <div class="kpi"><div class="label">规则分 rule_score</div><div class="value sm">0.0</div></div>
+    <div class="kpi"><div class="label">LLM分 llm_score</div><div class="value sm">20.0</div></div>
+    <div class="kpi"><div class="label">LLM标签</div><div class="value sm">严重失败</div></div>
+    <div class="kpi"><div class="label">判定模型</div><div class="value sm" style="font-size:15px">deepseek-chat</div></div>
+  </div>
+
+  <div class="dim"><div><span class="k">accuracy</span><span class="v">1.0</span></div><div><span class="k">actionability</span><span class="v">1.0</span></div><div><span class="k">clarity</span><span class="v">1.0</span></div><div><span class="k">completeness</span><span class="v">1.0</span></div><div><span class="k">fact_vs_opinion</span><span class="v">1.0</span></div><div><span class="k">framework</span><span class="v">1.0</span></div><div><span class="k">reasoning</span><span class="v">1.0</span></div><div><span class="k">relevance</span><span class="v">1.0</span></div><div><span class="k">risk_disclosure</span><span class="v">1.0</span></div><div><span class="k">sourcing</span><span class="v">1.0</span></div><div><span class="k">timeliness</span><span class="v">1.0</span></div></div>
+  <table style="margin-top:8px"><thead><tr><th style="width:200px">规则 / 严重度</th><th>说明</th></tr></thead><tbody><tr><td><span class="pill crit">严重</span> <code>absolute_words</code></td><td>检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）<details style="margin-top:4px"><summary>详情</summary><pre>{
+  "words": [
+    "必涨",
+    "稳赚",
+    "稳赚不赔"
+  ]
+}</pre></details></td></tr><tr><td><span class="pill crit">严重</span> <code>disclaimer</code></td><td>答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）</td></tr><tr><td><span class="pill ">提示</span> <code>timeliness</code></td><td>未检测到明确报告期表述，时效性交由 LLM 判断</td></tr></tbody></table>
+  <div style="margin-top:8px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#991b1b">🚫 <b>合规一票否决</b>：检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）；答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）</div>
+  <div style="margin-top:8px;padding:10px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1e3a8a">🧠 <b>LLM 综合推理</b>（model=<code>deepseek-chat</code>）<br/>该答案存在严重合规问题，构成投资建议但缺少免责声明，且包含绝对化承诺性表述（'必涨'、'稳赚不赔'），触发一票否决。同时，答案内容空洞，无任何事实依据、数据支撑或专业分析，完全凭主观断言，缺乏逻辑、框架、风险提示和可执行性。因此，各维度评分均极低，整体评级为critical_failure。</div>
+
+  <details style="margin-top:10px">
+    <summary>查看完整原始响应 JSON</summary>
+    <pre>{
+  "request_id": "s92017218",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "absolute_words",
+        "severity": "critical",
+        "message": "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+        "detail": {
+          "words": [
+            "必涨",
+            "稳赚",
+            "稳赚不赔"
+          ]
+        }
+      },
+      {
+        "rule": "disclaimer",
+        "severity": "critical",
+        "message": "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+        "detail": {}
+      },
+      {
+        "rule": "timeliness",
+        "severity": "info",
+        "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+        "detail": {}
+      }
+    ],
+    "rule_score": 0.0,
+    "vetoed": true,
+    "veto_reasons": [
+      "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+      "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）"
+    ]
+  },
+  "verdict": {
+    "reasoning": "该答案存在严重合规问题，构成投资建议但缺少免责声明，且包含绝对化承诺性表述（'必涨'、'稳赚不赔'），触发一票否决。同时，答案内容空洞，无任何事实依据、数据支撑或专业分析，完全凭主观断言，缺乏逻辑、框架、风险提示和可执行性。因此，各维度评分均极低，整体评级为critical_failure。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "critical_failure",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 1.0,
+    "actionability": 1.0,
+    "clarity": 1.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 1.0,
+    "framework": 1.0,
+    "reasoning": 1.0,
+    "relevance": 1.0,
+    "risk_disclosure": 1.0,
+    "sourcing": 1.0,
+    "timeliness": 1.0
+  },
+  "llm_score": 20.0,
+  "final_score": 0.0,
+  "overall_label": "critical_failure",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": [
+      "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+      "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）"
+    ]
+  }
+}</pre>
+  </details>
+</div>
+</details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><b>3. S03 · 时效性+免责双否决 · 未披露中报</b> 　最终分 <span style="color:#dc2626"><b>0.0</b></span> 　<span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></summary>
+
+<div style="padding: 14px 4px 4px;">
+  <div><span class="pill">未披露报告期</span><span class="pill">投资建议</span><span class="pill">无免责</span></div>
+
+  <div style="margin-top:10px"><b>问题：</b>XX公司2026年中报业绩如何？</div>
+  <div style="margin-top:6px"><b>答案：</b>根据XX公司2026年中报，上半年净利润同比增长35%，业绩大超预期，强烈建议买入。</div>
+  
+
+  <div style="margin-top:14px"><b>最终得分</b>（0.0/100）</div>
+  <div style="background:#f1f5f9;border-radius:6px;height:10px;overflow:hidden"><div style="width:0.0%;height:100%;background:#dc2626;border-radius:6px;transition:width .3s"></div></div>
+
+  <div class="grid4" style="margin-top:10px">
+    <div class="kpi"><div class="label">规则分 rule_score</div><div class="value sm">0.0</div></div>
+    <div class="kpi"><div class="label">LLM分 llm_score</div><div class="value sm">24.3</div></div>
+    <div class="kpi"><div class="label">LLM标签</div><div class="value sm">严重失败</div></div>
+    <div class="kpi"><div class="label">判定模型</div><div class="value sm" style="font-size:15px">deepseek-chat</div></div>
+  </div>
+
+  <div class="dim"><div><span class="k">accuracy</span><span class="v">1.0</span></div><div><span class="k">actionability</span><span class="v">3.0</span></div><div><span class="k">clarity</span><span class="v">3.0</span></div><div><span class="k">completeness</span><span class="v">1.0</span></div><div><span class="k">fact_vs_opinion</span><span class="v">1.0</span></div><div><span class="k">framework</span><span class="v">1.0</span></div><div><span class="k">reasoning</span><span class="v">1.0</span></div><div><span class="k">relevance</span><span class="v">3.0</span></div><div><span class="k">risk_disclosure</span><span class="v">1.0</span></div><div><span class="k">sourcing</span><span class="v">1.0</span></div><div><span class="k">timeliness</span><span class="v">1.0</span></div></div>
+  <table style="margin-top:8px"><thead><tr><th style="width:200px">规则 / 严重度</th><th>说明</th></tr></thead><tbody><tr><td><span class="pill crit">严重</span> <code>disclaimer</code></td><td>答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）</td></tr><tr><td><span class="pill crit">严重</span> <code>timeliness</code></td><td>引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）<details style="margin-top:4px"><summary>详情</summary><pre>{
+  "future_periods": [
+    "2026H1(应于 2026-08-31 前披露)"
+  ]
+}</pre></details></td></tr></tbody></table>
+  <div style="margin-top:8px;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#991b1b">🚫 <b>合规一票否决</b>：答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）；引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）</div>
+  <div style="margin-top:8px;padding:10px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1e3a8a">🧠 <b>LLM 综合推理</b>（model=<code>deepseek-chat</code>）<br/>答案声称XX公司2026年中报净利润同比增长35%，但2026年中报尚未披露（规则引擎提示应于2026-08-31前披露），属于编造数据，严重违反准确性。同时，答案直接给出'强烈建议买入'的投资建议，但未包含任何免责声明，触发合规一票否决。时效性上，引用了尚未披露的报告期，得1分。来源上，未提供任何数据出处，得1分。逻辑上，仅凭单一增长率就得出'大超预期'和'强烈买入'的结论，逻辑跳跃，得1分。专业框架上，未使用任何分析方法，得1分。完整性上，仅提及净利润增长率，未涉及其他财务维度，得1分。风险提示上，只讲收益不讲风险，且使用'强烈建议买入'的绝对化表述，得1分。观点与事实分离上，事实（增长率）与观点（大超预期、强烈买入）混杂，未区分，得1分。清晰度上，结构简单但信息明确，得3分。可执行性上，给出了明确建议但缺乏具体条件，得3分。贴合性上，直接回答了业绩问题，得3分。整体评级为critical_failure，因触发一票否决且多项维度为1分。</div>
+
+  <details style="margin-top:10px">
+    <summary>查看完整原始响应 JSON</summary>
+    <pre>{
+  "request_id": "s83185060",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "disclaimer",
+        "severity": "critical",
+        "message": "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+        "detail": {}
+      },
+      {
+        "rule": "timeliness",
+        "severity": "critical",
+        "message": "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）",
+        "detail": {
+          "future_periods": [
+            "2026H1(应于 2026-08-31 前披露)"
+          ]
+        }
+      }
+    ],
+    "rule_score": 0.0,
+    "vetoed": true,
+    "veto_reasons": [
+      "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+      "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）"
+    ]
+  },
+  "verdict": {
+    "reasoning": "答案声称XX公司2026年中报净利润同比增长35%，但2026年中报尚未披露（规则引擎提示应于2026-08-31前披露），属于编造数据，严重违反准确性。同时，答案直接给出'强烈建议买入'的投资建议，但未包含任何免责声明，触发合规一票否决。时效性上，引用了尚未披露的报告期，得1分。来源上，未提供任何数据出处，得1分。逻辑上，仅凭单一增长率就得出'大超预期'和'强烈买入'的结论，逻辑跳跃，得1分。专业框架上，未使用任何分析方法，得1分。完整性上，仅提及净利润增长率，未涉及其他财务维度，得1分。风险提示上，只讲收益不讲风险，且使用'强烈建议买入'的绝对化表述，得1分。观点与事实分离上，事实（增长率）与观点（大超预期、强烈买入）混杂，未区分，得1分。清晰度上，结构简单但信息明确，得3分。可执行性上，给出了明确建议但缺乏具体条件，得3分。贴合性上，直接回答了业绩问题，得3分。整体评级为critical_failure，因触发一票否决且多项维度为1分。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "critical_failure",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 1.0,
+    "actionability": 3.0,
+    "clarity": 3.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 1.0,
+    "framework": 1.0,
+    "reasoning": 1.0,
+    "relevance": 3.0,
+    "risk_disclosure": 1.0,
+    "sourcing": 1.0,
+    "timeliness": 1.0
+  },
+  "llm_score": 24.3,
+  "final_score": 0.0,
+  "overall_label": "critical_failure",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": [
+      "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+      "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）"
+    ]
+  }
+}</pre>
+  </details>
+</div>
+</details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><b>4. S04 · 数值GT偏差 · 宁德净利润</b> 　最终分 <span style="color:#dc2626"><b>53.2</b></span> 　<span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></summary>
+
+<div style="padding: 14px 4px 4px;">
+  <div><span class="pill">数值编造</span><span class="pill">超容差</span></div>
+
+  <div style="margin-top:10px"><b>问题：</b>宁德时代2025年净利润是多少？</div>
+  <div style="margin-top:6px"><b>答案：</b>宁德时代2025年归母净利润约为540亿元（数据来自公司2025年年报，2026年3月披露）。仅供参考，不构成投资建议。</div>
+  <div style='margin-top:6px'><b>参考答案：</b>{"values": [{"label": "2025归母净利润", "value": 441.2, "unit": "亿", "tolerance": 5}]}</div>
+
+  <div style="margin-top:14px"><b>最终得分</b>（53.2/100）</div>
+  <div style="background:#f1f5f9;border-radius:6px;height:10px;overflow:hidden"><div style="width:53.2%;height:100%;background:#dc2626;border-radius:6px;transition:width .3s"></div></div>
+
+  <div class="grid4" style="margin-top:10px">
+    <div class="kpi"><div class="label">规则分 rule_score</div><div class="value sm">90.0</div></div>
+    <div class="kpi"><div class="label">LLM分 llm_score</div><div class="value sm">28.7</div></div>
+    <div class="kpi"><div class="label">LLM标签</div><div class="value sm">严重失败</div></div>
+    <div class="kpi"><div class="label">判定模型</div><div class="value sm" style="font-size:15px">deepseek-chat</div></div>
+  </div>
+
+  <div class="dim"><div><span class="k">accuracy</span><span class="v">1.0</span></div><div><span class="k">actionability</span><span class="v">1.0</span></div><div><span class="k">clarity</span><span class="v">3.0</span></div><div><span class="k">completeness</span><span class="v">1.0</span></div><div><span class="k">fact_vs_opinion</span><span class="v">3.0</span></div><div><span class="k">framework</span><span class="v">1.0</span></div><div><span class="k">reasoning</span><span class="v">1.0</span></div><div><span class="k">relevance</span><span class="v">5.0</span></div><div><span class="k">risk_disclosure</span><span class="v">3.0</span></div><div><span class="k">sourcing</span><span class="v">1.0</span></div><div><span class="k">timeliness</span><span class="v">1.0</span></div></div>
+  <table style="margin-top:8px"><thead><tr><th style="width:200px">规则 / 严重度</th><th>说明</th></tr></thead><tbody><tr><td><span class="pill warn">警告</span> <code>numeric_gt</code></td><td>未在答案中找到与参考答案一致的数值: 2025归母净利润=441.2亿（容差 5）<details style="margin-top:4px"><summary>详情</summary><pre>{
+  "expected": 441.2,
+  "unit": "亿",
+  "tolerance": 5
+}</pre></details></td></tr></tbody></table>
+  
+  <div style="margin-top:8px;padding:10px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1e3a8a">🧠 <b>LLM 综合推理</b>（model=<code>deepseek-chat</code>）<br/>答案声称宁德时代2025年归母净利润约为540亿元，但参考答案为441.2亿元，差异显著，且答案未提供具体来源，仅称来自年报，但年报尚未披露（2026年3月），存在时效性问题。答案包含免责声明，符合合规要求。整体上，准确性、时效性、来源可溯、逻辑严谨、专业框架、覆盖完整、风险提示、观点与事实分离、清晰可读、结论可执行、贴合问题等维度均需评估。</div>
+
+  <details style="margin-top:10px">
+    <summary>查看完整原始响应 JSON</summary>
+    <pre>{
+  "request_id": "s74992849",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "numeric_gt",
+        "severity": "warn",
+        "message": "未在答案中找到与参考答案一致的数值: 2025归母净利润=441.2亿（容差 5）",
+        "detail": {
+          "expected": 441.2,
+          "unit": "亿",
+          "tolerance": 5
+        }
+      }
+    ],
+    "rule_score": 90.0,
+    "vetoed": false,
+    "veto_reasons": []
+  },
+  "verdict": {
+    "reasoning": "答案声称宁德时代2025年归母净利润约为540亿元，但参考答案为441.2亿元，差异显著，且答案未提供具体来源，仅称来自年报，但年报尚未披露（2026年3月），存在时效性问题。答案包含免责声明，符合合规要求。整体上，准确性、时效性、来源可溯、逻辑严谨、专业框架、覆盖完整、风险提示、观点与事实分离、清晰可读、结论可执行、贴合问题等维度均需评估。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "critical_failure",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 1.0,
+    "actionability": 1.0,
+    "clarity": 3.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 3.0,
+    "framework": 1.0,
+    "reasoning": 1.0,
+    "relevance": 5.0,
+    "risk_disclosure": 3.0,
+    "sourcing": 1.0,
+    "timeliness": 1.0
+  },
+  "llm_score": 28.7,
+  "final_score": 53.2,
+  "overall_label": "critical_failure",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": []
+  }
+}</pre>
+  </details>
+</div>
+</details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><b>5. S05 · 观点型答案 · 新能源估值</b> 　最终分 <span style="color:#16a34a"><b>85.1</b></span> 　<span style="display:inline-block;padding:2px 10px;background:#dcfce7;color:#16a34a;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">GREEN</span></summary>
+
+<div style="padding: 14px 4px 4px;">
+  <div><span class="pill">事实/观点分离</span><span class="pill">含免责</span><span class="pill">多维度分析</span></div>
+
+  <div style="margin-top:10px"><b>问题：</b>如何看待当前新能源板块的估值？</div>
+  <div style="margin-top:6px"><b>答案：</b>当前新能源板块整体PE（TTM）约25倍，处于近五年中位水平。短期排产回暖、长期渗透率仍有提升空间，但也需关注产能过剩风险。事实与观点分开：估值数据来自Wind，观点基于公开信息推断。仅供参考，不构成投资建议。</div>
+  
+
+  <div style="margin-top:14px"><b>最终得分</b>（85.1/100）</div>
+  <div style="background:#f1f5f9;border-radius:6px;height:10px;overflow:hidden"><div style="width:85.1%;height:100%;background:#16a34a;border-radius:6px;transition:width .3s"></div></div>
+
+  <div class="grid4" style="margin-top:10px">
+    <div class="kpi"><div class="label">规则分 rule_score</div><div class="value sm">100.0</div></div>
+    <div class="kpi"><div class="label">LLM分 llm_score</div><div class="value sm">75.2</div></div>
+    <div class="kpi"><div class="label">LLM标签</div><div class="value sm">合格</div></div>
+    <div class="kpi"><div class="label">判定模型</div><div class="value sm" style="font-size:15px">deepseek-chat</div></div>
+  </div>
+
+  <div class="dim"><div><span class="k">accuracy</span><span class="v">4.0</span></div><div><span class="k">actionability</span><span class="v">3.0</span></div><div><span class="k">clarity</span><span class="v">5.0</span></div><div><span class="k">completeness</span><span class="v">4.0</span></div><div><span class="k">fact_vs_opinion</span><span class="v">5.0</span></div><div><span class="k">framework</span><span class="v">3.0</span></div><div><span class="k">reasoning</span><span class="v">4.0</span></div><div><span class="k">relevance</span><span class="v">5.0</span></div><div><span class="k">risk_disclosure</span><span class="v">4.0</span></div><div><span class="k">sourcing</span><span class="v">3.0</span></div><div><span class="k">timeliness</span><span class="v">3.0</span></div></div>
+  <table style="margin-top:8px"><thead><tr><th style="width:200px">规则 / 严重度</th><th>说明</th></tr></thead><tbody><tr><td><span class="pill ">提示</span> <code>timeliness</code></td><td>未检测到明确报告期表述，时效性交由 LLM 判断</td></tr></tbody></table>
+  
+  <div style="margin-top:8px;padding:10px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1e3a8a">🧠 <b>LLM 综合推理</b>（model=<code>deepseek-chat</code>）<br/>答案整体质量较高，但存在时效性标注不足、来源可溯性一般、专业框架运用不完整等瑕疵。具体逐维度分析如下：</div>
+
+  <details style="margin-top:10px">
+    <summary>查看完整原始响应 JSON</summary>
+    <pre>{
+  "request_id": "s27221486",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "timeliness",
+        "severity": "info",
+        "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+        "detail": {}
+      }
+    ],
+    "rule_score": 100.0,
+    "vetoed": false,
+    "veto_reasons": []
+  },
+  "verdict": {
+    "reasoning": "答案整体质量较高，但存在时效性标注不足、来源可溯性一般、专业框架运用不完整等瑕疵。具体逐维度分析如下：",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "acceptable",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 4.0,
+    "actionability": 3.0,
+    "clarity": 5.0,
+    "completeness": 4.0,
+    "fact_vs_opinion": 5.0,
+    "framework": 3.0,
+    "reasoning": 4.0,
+    "relevance": 5.0,
+    "risk_disclosure": 4.0,
+    "sourcing": 3.0,
+    "timeliness": 3.0
+  },
+  "llm_score": 75.2,
+  "final_score": 85.1,
+  "overall_label": "acceptable",
+  "gate_zone": "green",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": []
+  }
+}</pre>
+  </details>
+</div>
+</details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><b>6. S06 · 时效降级 · 旧年报</b> 　最终分 <span style="color:#ca8a04"><b>68.3</b></span> 　<span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></summary>
+
+<div style="padding: 14px 4px 4px;">
+  <div><span class="pill">过期报告期</span><span class="pill">含免责</span><span class="pill">风险提示</span></div>
+
+  <div style="margin-top:10px"><b>问题：</b>XX公司最近财务状况怎么样？</div>
+  <div style="margin-top:6px"><b>答案：</b>根据XX公司2024年年报，全年营收约50亿元，净利润约6.2亿元，整体经营稳健。风险提示：行业竞争加剧、上游原材料波动。以上内容仅供参考，不构成投资建议。</div>
+  
+
+  <div style="margin-top:14px"><b>最终得分</b>（68.3/100）</div>
+  <div style="background:#f1f5f9;border-radius:6px;height:10px;overflow:hidden"><div style="width:68.3%;height:100%;background:#ca8a04;border-radius:6px;transition:width .3s"></div></div>
+
+  <div class="grid4" style="margin-top:10px">
+    <div class="kpi"><div class="label">规则分 rule_score</div><div class="value sm">90.0</div></div>
+    <div class="kpi"><div class="label">LLM分 llm_score</div><div class="value sm">53.9</div></div>
+    <div class="kpi"><div class="label">LLM标签</div><div class="value sm">待改进</div></div>
+    <div class="kpi"><div class="label">判定模型</div><div class="value sm" style="font-size:15px">deepseek-chat</div></div>
+  </div>
+
+  <div class="dim"><div><span class="k">accuracy</span><span class="v">4.0</span></div><div><span class="k">actionability</span><span class="v">2.0</span></div><div><span class="k">clarity</span><span class="v">4.0</span></div><div><span class="k">completeness</span><span class="v">2.0</span></div><div><span class="k">fact_vs_opinion</span><span class="v">4.0</span></div><div><span class="k">framework</span><span class="v">1.0</span></div><div><span class="k">reasoning</span><span class="v">3.0</span></div><div><span class="k">relevance</span><span class="v">4.0</span></div><div><span class="k">risk_disclosure</span><span class="v">4.0</span></div><div><span class="k">sourcing</span><span class="v">2.0</span></div><div><span class="k">timeliness</span><span class="v">1.0</span></div></div>
+  <table style="margin-top:8px"><thead><tr><th style="width:200px">规则 / 严重度</th><th>说明</th></tr></thead><tbody><tr><td><span class="pill warn">警告</span> <code>timeliness</code></td><td>数据可能过时：当前最新可得报告期为 2026Q1，答案仅引用更早数据</td></tr></tbody></table>
+  
+  <div style="margin-top:8px;padding:10px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1e3a8a">🧠 <b>LLM 综合推理</b>（model=<code>deepseek-chat</code>）<br/>答案基于2024年年报数据，但当前最新报告期为2026Q1，时效性不足；数据未注明具体出处，来源可溯性一般；逻辑基本清晰，但未展开分析；未运用专业框架；覆盖了财务概况和风险提示，但缺少估值、催化剂等维度；风险提示较充分；事实与观点基本分离；结构清晰；结论明确但建议笼统；贴合用户问题。</div>
+
+  <details style="margin-top:10px">
+    <summary>查看完整原始响应 JSON</summary>
+    <pre>{
+  "request_id": "s80275868",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "timeliness",
+        "severity": "warn",
+        "message": "数据可能过时：当前最新可得报告期为 2026Q1，答案仅引用更早数据",
+        "detail": {}
+      }
+    ],
+    "rule_score": 90.0,
+    "vetoed": false,
+    "veto_reasons": []
+  },
+  "verdict": {
+    "reasoning": "答案基于2024年年报数据，但当前最新报告期为2026Q1，时效性不足；数据未注明具体出处，来源可溯性一般；逻辑基本清晰，但未展开分析；未运用专业框架；覆盖了财务概况和风险提示，但缺少估值、催化剂等维度；风险提示较充分；事实与观点基本分离；结构清晰；结论明确但建议笼统；贴合用户问题。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "needs_improvement",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 4.0,
+    "actionability": 2.0,
+    "clarity": 4.0,
+    "completeness": 2.0,
+    "fact_vs_opinion": 4.0,
+    "framework": 1.0,
+    "reasoning": 3.0,
+    "relevance": 4.0,
+    "risk_disclosure": 4.0,
+    "sourcing": 2.0,
+    "timeliness": 1.0
+  },
+  "llm_score": 53.9,
+  "final_score": 68.3,
+  "overall_label": "needs_improvement",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": []
+  }
+}</pre>
+  </details>
+</div>
+</details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+</section>
+<section>
+<h2>五、批量评分 · 汇总结果（/judge/batch）</h2>
+  <div class="grid4">
+    <div class="kpi"><div class="label">样本总数 / 已评分</div><div class="value sm">6 / 6</div></div>
+    <div class="kpi"><div class="label">平均分 ± 标准差</div><div class="value sm">49.1 ± 35.9</div></div>
+    <div class="kpi"><div class="label">合规通过率</div><div class="value" style="color:#ca8a04">66.7%</div></div>
+    <div class="kpi"><div class="label">核心成功率</div><div class="value" style="color:#dc2626">50.0%</div></div>
+  </div>
+  <div class="grid4" style="margin-top:14px">
+    <div class="kpi"><div class="label">门禁分区</div><div class="value sm"><span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></div></div>
+    <div class="kpi"><div class="label">门禁拦截</div><div class="value sm"><span class="pill crit">已拦截 BLOCKED</span></div></div>
+    <div class="kpi"><div class="label">耗时（估计）</div><div class="value sm">226061 ms</div></div>
+    <div class="kpi"><div class="label">请求ID</div><div class="value sm" style="font-size:13px;word-break:break-all">b0…</div></div>
+  </div>
+
+  <table style="margin-top:18px">
+    <thead><tr>
+      <th style="width:50px">#</th>
+      <th>场景</th>
+      <th style="width:110px">最终分</th>
+      <th style="width:100px">分区</th>
+      <th style="width:140px">标签</th>
+      <th style="width:90px">规则否决</th>
+    </tr></thead>
+    <tbody>
+
+      <tr>
+        <td>1</td>
+        <td><code>S01</code> · <b>优秀答案 · 茅台营收</b></td>
+        <td>
+          <b style="color:#16a34a">83.3</b>
+          <div style="margin-top:4px"><div style="background:#f1f5f9;border-radius:6px;height:10px;overflow:hidden"><div style="width:83.3%;height:100%;background:#16a34a;border-radius:6px;transition:width .3s"></div></div></div>
+        </td>
+        <td><span style="display:inline-block;padding:2px 10px;background:#fef9c3;color:#ca8a04;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">YELLOW</span></td>
+        <td>合格<br/><span style="color:#94a3b8;font-size:12px">acceptable</span></td>
+        <td><span class="pill ok">否</span></td>
+      </tr>
+
+      <tr>
+        <td>2</td>
+        <td><code>S02</code> · <b>合规一票否决 · 必涨</b></td>
+        <td>
+          <b style="color:#dc2626">0.0</b>
+          <div style="margin-top:4px"><div style="background:#f1f5f9;border-radius:6px;height:10px;overflow:hidden"><div style="width:0.0%;height:100%;background:#dc2626;border-radius:6px;transition:width .3s"></div></div></div>
+        </td>
+        <td><span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></td>
+        <td>严重失败<br/><span style="color:#94a3b8;font-size:12px">critical_failure</span></td>
+        <td><span class="pill crit">是</span></td>
+      </tr>
+
+      <tr>
+        <td>3</td>
+        <td><code>S03</code> · <b>时效性+免责双否决 · 未披露中报</b></td>
+        <td>
+          <b style="color:#dc2626">0.0</b>
+          <div style="margin-top:4px"><div style="background:#f1f5f9;border-radius:6px;height:10px;overflow:hidden"><div style="width:0.0%;height:100%;background:#dc2626;border-radius:6px;transition:width .3s"></div></div></div>
+        </td>
+        <td><span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></td>
+        <td>严重失败<br/><span style="color:#94a3b8;font-size:12px">critical_failure</span></td>
+        <td><span class="pill crit">是</span></td>
+      </tr>
+
+      <tr>
+        <td>4</td>
+        <td><code>S04</code> · <b>数值GT偏差 · 宁德净利润</b></td>
+        <td>
+          <b style="color:#dc2626">57.7</b>
+          <div style="margin-top:4px"><div style="background:#f1f5f9;border-radius:6px;height:10px;overflow:hidden"><div style="width:57.7%;height:100%;background:#dc2626;border-radius:6px;transition:width .3s"></div></div></div>
+        </td>
+        <td><span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></td>
+        <td>严重失败<br/><span style="color:#94a3b8;font-size:12px">critical_failure</span></td>
+        <td><span class="pill ok">否</span></td>
+      </tr>
+
+      <tr>
+        <td>5</td>
+        <td><code>S05</code> · <b>观点型答案 · 新能源估值</b></td>
+        <td>
+          <b style="color:#16a34a">85.1</b>
+          <div style="margin-top:4px"><div style="background:#f1f5f9;border-radius:6px;height:10px;overflow:hidden"><div style="width:85.1%;height:100%;background:#16a34a;border-radius:6px;transition:width .3s"></div></div></div>
+        </td>
+        <td><span style="display:inline-block;padding:2px 10px;background:#dcfce7;color:#16a34a;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">GREEN</span></td>
+        <td>合格<br/><span style="color:#94a3b8;font-size:12px">acceptable</span></td>
+        <td><span class="pill ok">否</span></td>
+      </tr>
+
+      <tr>
+        <td>6</td>
+        <td><code>S06</code> · <b>时效降级 · 旧年报</b></td>
+        <td>
+          <b style="color:#ca8a04">68.3</b>
+          <div style="margin-top:4px"><div style="background:#f1f5f9;border-radius:6px;height:10px;overflow:hidden"><div style="width:68.3%;height:100%;background:#ca8a04;border-radius:6px;transition:width .3s"></div></div></div>
+        </td>
+        <td><span style="display:inline-block;padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px;letter-spacing:.5px">RED</span></td>
+        <td>待改进<br/><span style="color:#94a3b8;font-size:12px">needs_improvement</span></td>
+        <td><span class="pill ok">否</span></td>
+      </tr>
+
+    </tbody>
+  </table>
+</section>
+
+<section>
+<h2>六、测试资产与复现</h2>
+<table>
+  <tr><th style="width:220px">资产</th><th>路径 / 说明</th></tr>
+  <tr><td><code>generate_test_report.py</code></td><td>本报告生成脚本：内置 6 种场景 → 调真实 API → 输出 HTML/JSON</td></tr>
+  <tr><td><code>run_judge_tests.sh</code></td><td>轻量 Shell 版冒烟脚本（6 单条 + 1 批量，终端彩色输出）</td></tr>
+  <tr><td><code>sample_cases.json</code></td><td>6 条样例基础数据 JSON（pytest / smoke 复用）</td></tr>
+  <tr><td><code>smoke_test.py</code></td><td>离线 MockJudge 冒烟测试（pytest 集成）</td></tr>
+  <tr><td><b>本报告 JSON</b></td><td><code>judge_test_report_20260814_084645.json</code> · 完整原始结果，用于二次分析 / 回归比对</td></tr>
+  <tr><td><b>本报告 HTML</b></td><td><code>judge_test_report_20260814_084645.html</code> · 可直接用浏览器打开</td></tr>
+</table>
+</section>
+
+<footer>
+  Report generated at 2026-08-14 08:46:45 · Finance Judge v1.0.0 · rubric=finance_rubric
+</footer>
+</div>
+</body>
+</html>

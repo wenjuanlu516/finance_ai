@@ -1,0 +1,9 @@
+final_score     : 56.9 / 100
+gate_zone       : red
+overall_label   : critical_failure
+llm_score       : 34.8  (model: deepseek-chat)
+rule_score      : 90.0  vetoed=False
+veto_reasons    : -
+dimension_scores: accuracy=1.0, actionability=1.0, clarity=4.0, completeness=1.0, fact_vs_opinion=3.0, framework=1.0, reasoning=1.0, relevance=5.0, risk_disclosure=3.0, sourcing=1.0, timeliness=3.0
+rule_findings   :
+  - [    warn] numeric_gt       未在答案中找到与参考答案一致的数值: 2025归母净利润=441.2亿（容差 5）

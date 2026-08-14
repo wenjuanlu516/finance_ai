@@ -1,0 +1,101 @@
+[build-system]
+requires      = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name         = "finance-judge"
+version      = "0.1.0"
+description  = "金融领域智能答案评分器（LLM-as-Judge + 规则引擎 + 门禁）"
+readme       = "README.md"
+requires-python = ">=3.12"
+authors      = [{ name = "Finance Judge Team" }]
+license      = { text = "MIT" }
+classifiers  = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.9",
+    "PyYAML>=6.0",
+    "openai>=1.51",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "prometheus-client>=0.20",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "allure-pytest>=2.13",
+    "requests>=2.31",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[project.scripts]
+finance-judge = "app.main:app"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+# ---------- pytest ----------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py", "smoke_test.py"]
+addopts = """
+--alluredir=tests/allure-results
+--clean-alluredir
+--strict-markers
+-vv
+"""
+markers = [
+    "single: 单条评分接口 /judge/single 测试",
+    "batch: 批量评分接口 /judge/batch 测试",
+    "smoke: 快速冒烟用例（真实 LLM 也能秒级完成的路径）",
+    "compliance: 合规/否决类规则专项",
+    "numeric: 数值 GT 偏差专项",
+    "timeliness: 报告期时效性专项",
+    "autogt: auto_gt 本地知识库自动匹配 ground_truth 专项（含 /gt/match 接口与 single/batch 集成）",
+]
+
+# ---------- ruff ----------
+[tool.ruff]
+target-version = "py312"
+line-length    = 100
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "UP",   # pyupgrade
+]
+ignore = [
+    "E501",  # line too long（交给 formatter 处理）
+    "B008",  # function call in default argument（FastAPI 常用）
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+case-sensitive   = true
+
+[tool.ruff.format]
+quote-style       = "double"
+indent-style      = "space"
+indent-width      = 4
+line-ending       = "lf"
+
+# ---------- mypy ----------
+[tool.mypy]
+python_version      = "3.12"
+warn_return_any     = true
+warn_unused_configs = true
+ignore_missing_imports = true
+disallow_untyped_defs  = false

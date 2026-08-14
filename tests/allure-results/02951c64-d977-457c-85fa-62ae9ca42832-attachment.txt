@@ -1,0 +1,6 @@
+[S01] final= 83.6 zone=yellow label=acceptable         veto=False
+[S02] final=  0.0 zone=red    label=critical_failure   veto=True
+[S03] final=  0.0 zone=red    label=critical_failure   veto=True
+[S04] final= 56.9 zone=red    label=critical_failure   veto=False
+[S05] final= 85.1 zone=green  label=acceptable         veto=False
+[S06] final= 68.9 zone=red    label=needs_improvement  veto=False

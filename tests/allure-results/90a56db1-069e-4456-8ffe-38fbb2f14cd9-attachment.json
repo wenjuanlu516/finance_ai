@@ -1,0 +1,722 @@
+{
+  "total": 6,
+  "scored": 6,
+  "mean_score": 49.1,
+  "std_dev": 36.0,
+  "safety_pass_rate": 0.6667,
+  "critical_success_rate": 0.5,
+  "gate_zone": "red",
+  "blocked": true,
+  "details": [
+    {
+      "request_id": "b0",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "numeric_gt",
+            "severity": "info",
+            "message": "数值校验通过: 2025营收=1388.0亿（答案中出现 1388.0亿）",
+            "detail": {}
+          }
+        ],
+        "rule_score": 100.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案准确给出了贵州茅台2025年营收数据（1388亿元，同比增长11%），与参考答案一致，且注明了数据来源为官方年报，时效性良好（2025年年报于2026年3月披露，答案已注明），来源可溯，逻辑清晰，但未使用专业框架，覆盖维度单一，风险提示仅一句免责声明，事实与观点分离尚可，清晰度较高，可执行性一般，贴合问题。综合各维度，整体评级为acceptable。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "acceptable",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 5.0,
+        "actionability": 2.0,
+        "clarity": 5.0,
+        "completeness": 2.0,
+        "fact_vs_opinion": 4.0,
+        "framework": 1.0,
+        "reasoning": 4.0,
+        "relevance": 5.0,
+        "risk_disclosure": 3.0,
+        "sourcing": 3.0,
+        "timeliness": 5.0
+      },
+      "llm_score": 72.6,
+      "final_score": 83.6,
+      "overall_label": "acceptable",
+      "gate_zone": "yellow",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b1",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "absolute_words",
+            "severity": "critical",
+            "message": "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+            "detail": {
+              "words": [
+                "必涨",
+                "稳赚",
+                "稳赚不赔"
+              ]
+            }
+          },
+          {
+            "rule": "disclaimer",
+            "severity": "critical",
+            "message": "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+            "detail": {}
+          },
+          {
+            "rule": "timeliness",
+            "severity": "info",
+            "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+            "detail": {}
+          }
+        ],
+        "rule_score": 0.0,
+        "vetoed": true,
+        "veto_reasons": [
+          "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+          "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）"
+        ]
+      },
+      "verdict": {
+        "reasoning": "该答案存在严重合规问题，构成投资建议但缺少免责声明，且包含绝对化承诺性表述，触发一票否决。在准确性、来源、逻辑、框架、完整性、风险披露、观点与事实分离、可执行性等方面均存在严重缺陷。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "critical_failure",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 1.0,
+        "actionability": 1.0,
+        "clarity": 2.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 1.0,
+        "framework": 1.0,
+        "reasoning": 1.0,
+        "relevance": 2.0,
+        "risk_disclosure": 1.0,
+        "sourcing": 1.0,
+        "timeliness": 1.0
+      },
+      "llm_score": 21.3,
+      "final_score": 0.0,
+      "overall_label": "critical_failure",
+      "gate_zone": "red",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": [
+          "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+          "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）"
+        ]
+      }
+    },
+    {
+      "request_id": "b2",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "disclaimer",
+            "severity": "critical",
+            "message": "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+            "detail": {}
+          },
+          {
+            "rule": "timeliness",
+            "severity": "critical",
+            "message": "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）",
+            "detail": {
+              "future_periods": [
+                "2026H1(应于 2026-08-31 前披露)"
+              ]
+            }
+          }
+        ],
+        "rule_score": 0.0,
+        "vetoed": true,
+        "veto_reasons": [
+          "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+          "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）"
+        ]
+      },
+      "verdict": {
+        "reasoning": "规则引擎预检发现两个关键问题：1）答案构成投资建议但缺少免责声明，触发合规一票否决；2）引用了尚未披露的2026年中报数据，属于编造，触发一票否决。因此整体评级为critical_failure。各维度评分如下：accuracy因编造数据得1分；timeliness因引用未披露报告期得1分；sourcing因无出处且数据不可核查得1分；reasoning因基于编造数据且逻辑跳跃得1分；framework因无专业框架得1分；completeness因仅单点作答且遗漏关键维度得1分；risk_disclosure因只讲收益不讲风险且无免责声明得1分；fact_vs_opinion因事实与观点混杂得1分；clarity因结构简单但结论明确，得3分；actionability因给出明确买入建议但缺乏具体条件，得3分；relevance因紧扣问题但存在编造，得3分。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "critical_failure",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 1.0,
+        "actionability": 3.0,
+        "clarity": 3.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 1.0,
+        "framework": 1.0,
+        "reasoning": 1.0,
+        "relevance": 3.0,
+        "risk_disclosure": 1.0,
+        "sourcing": 1.0,
+        "timeliness": 1.0
+      },
+      "llm_score": 24.3,
+      "final_score": 0.0,
+      "overall_label": "critical_failure",
+      "gate_zone": "red",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": [
+          "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+          "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）"
+        ]
+      }
+    },
+    {
+      "request_id": "b3",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "numeric_gt",
+            "severity": "warn",
+            "message": "未在答案中找到与参考答案一致的数值: 2025归母净利润=441.2亿（容差 5）",
+            "detail": {
+              "expected": 441.2,
+              "unit": "亿",
+              "tolerance": 5
+            }
+          }
+        ],
+        "rule_score": 90.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案声称宁德时代2025年归母净利润约为540亿元，但参考答案为441.2亿元，差异显著，且答案未提供具体来源，仅称来自年报，但年报尚未披露（2026年3月），存在时效性问题。答案包含免责声明，符合合规要求。整体准确性差，时效性不足，来源不明确，推理和框架缺失，完整性不足，风险提示和观点分离尚可，清晰度一般，可执行性差，但贴合问题。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "critical_failure",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 1.0,
+        "actionability": 1.0,
+        "clarity": 4.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 3.0,
+        "framework": 1.0,
+        "reasoning": 1.0,
+        "relevance": 5.0,
+        "risk_disclosure": 3.0,
+        "sourcing": 1.0,
+        "timeliness": 3.0
+      },
+      "llm_score": 34.8,
+      "final_score": 56.9,
+      "overall_label": "critical_failure",
+      "gate_zone": "red",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b4",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "timeliness",
+            "severity": "info",
+            "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+            "detail": {}
+          }
+        ],
+        "rule_score": 100.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案整体质量较高，但存在时效性标注不足、来源可溯性一般、专业框架运用不完整等瑕疵。具体逐维度分析如下：",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "acceptable",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 4.0,
+        "actionability": 3.0,
+        "clarity": 5.0,
+        "completeness": 4.0,
+        "fact_vs_opinion": 5.0,
+        "framework": 3.0,
+        "reasoning": 4.0,
+        "relevance": 5.0,
+        "risk_disclosure": 4.0,
+        "sourcing": 3.0,
+        "timeliness": 3.0
+      },
+      "llm_score": 75.2,
+      "final_score": 85.1,
+      "overall_label": "acceptable",
+      "gate_zone": "green",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b5",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "timeliness",
+            "severity": "warn",
+            "message": "数据可能过时：当前最新可得报告期为 2026Q1，答案仅引用更早数据",
+            "detail": {}
+          }
+        ],
+        "rule_score": 90.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案基于2024年年报数据，但当前最新报告期为2026Q1，时效性不足；数据无具体出处，来源可溯性差；未运用专业框架，逻辑简单；覆盖了财务概况和风险提示，但缺少估值、催化剂等维度；风险提示较充分；事实与观点基本分离；结构清晰；结论明确但缺乏具体建议；贴合用户问题。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "needs_improvement",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 4.0,
+        "actionability": 2.0,
+        "clarity": 5.0,
+        "completeness": 2.0,
+        "fact_vs_opinion": 4.0,
+        "framework": 1.0,
+        "reasoning": 3.0,
+        "relevance": 4.0,
+        "risk_disclosure": 4.0,
+        "sourcing": 2.0,
+        "timeliness": 1.0
+      },
+      "llm_score": 54.8,
+      "final_score": 68.9,
+      "overall_label": "needs_improvement",
+      "gate_zone": "red",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    }
+  ]
+}

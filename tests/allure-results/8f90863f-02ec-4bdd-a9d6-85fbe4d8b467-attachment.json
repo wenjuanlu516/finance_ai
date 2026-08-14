@@ -1,0 +1,111 @@
+{
+  "request_id": "s39272072",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "timeliness",
+        "severity": "info",
+        "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+        "detail": {}
+      }
+    ],
+    "rule_score": 100.0,
+    "vetoed": false,
+    "veto_reasons": []
+  },
+  "verdict": {
+    "reasoning": "答案整体质量较高，但存在时效性标注不足、来源可溯性一般、专业框架运用不完整等瑕疵。具体逐维度分析如下：",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "acceptable",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 4.0,
+    "actionability": 3.0,
+    "clarity": 5.0,
+    "completeness": 4.0,
+    "fact_vs_opinion": 5.0,
+    "framework": 3.0,
+    "reasoning": 4.0,
+    "relevance": 5.0,
+    "risk_disclosure": 4.0,
+    "sourcing": 3.0,
+    "timeliness": 3.0
+  },
+  "llm_score": 75.2,
+  "final_score": 85.1,
+  "overall_label": "acceptable",
+  "gate_zone": "green",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": []
+  }
+}

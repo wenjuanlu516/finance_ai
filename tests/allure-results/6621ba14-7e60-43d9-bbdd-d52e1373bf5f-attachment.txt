@@ -1,0 +1,10 @@
+final_score     : 0.0 / 100
+gate_zone       : red
+overall_label   : critical_failure
+llm_score       : 24.3  (model: deepseek-chat)
+rule_score      : 0.0  vetoed=True
+veto_reasons    : 答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）；引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）
+dimension_scores: accuracy=1.0, actionability=3.0, clarity=3.0, completeness=1.0, fact_vs_opinion=1.0, framework=1.0, reasoning=1.0, relevance=3.0, risk_disclosure=1.0, sourcing=1.0, timeliness=1.0
+rule_findings   :
+  - [critical] disclaimer       答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）
+  - [critical] timeliness       引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）

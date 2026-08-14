@@ -1,0 +1,9 @@
+final_score     : 83.6 / 100
+gate_zone       : yellow
+overall_label   : acceptable
+llm_score       : 72.6  (model: deepseek-chat)
+rule_score      : 100.0  vetoed=False
+veto_reasons    : -
+dimension_scores: accuracy=5.0, actionability=2.0, clarity=5.0, completeness=2.0, fact_vs_opinion=4.0, framework=1.0, reasoning=4.0, relevance=5.0, risk_disclosure=3.0, sourcing=3.0, timeliness=5.0
+rule_findings   :
+  - [    info] numeric_gt       数值校验通过: 2025营收=1388.0亿（答案中出现 1388.0亿）

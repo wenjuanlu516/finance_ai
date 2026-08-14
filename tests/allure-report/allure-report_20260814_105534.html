@@ -1,0 +1,3528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<title>Finance Judge · Allure 测试报告 · 2026-08-14 10:55:34</title>
+<style>
+  :root {--bg:#f8fafc;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb;}
+  *{box-sizing:border-box;}
+  body{margin:0;padding:32px 24px 80px;font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.6;}
+  .wrap{max-width:1200px;margin:0 auto;}
+  header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;
+          background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:14px;
+          box-shadow:0 6px 24px rgba(37,99,235,.18);margin-bottom:24px;}
+  header h1{margin:0;font-size:22px;letter-spacing:1px;}
+  header .sub{opacity:.85;font-size:13px;margin-top:4px;}
+  .tag{display:inline-block;padding:2px 10px;background:rgba(255,255,255,.2);border-radius:999px;font-size:12px;margin-right:8px;}
+  section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 28px;margin-bottom:20px;
+           box-shadow:0 1px 2px rgba(15,23,42,.04);}
+  h2{margin:0 0 16px;font-size:18px;color:#1e293b;border-left:4px solid var(--accent);padding-left:12px;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .kpi{border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:#f8fafc;}
+  .kpi .label{font-size:12px;color:var(--muted);}
+  .kpi .value{font-size:24px;font-weight:700;margin-top:4px;}
+  .kpi .value.sm{font-size:18px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;}
+  th{background:#f1f5f9;color:#334155;font-weight:600;}
+  tr:last-child td{border-bottom:none;}
+  code{background:#f1f5f9;padding:1px 6px;border-radius:4px;font-size:12.5px;color:#be123c;
+        font-family:"SF Mono",Menlo,monospace;}
+  pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;font-size:12px;
+       overflow:auto;max-height:300px;line-height:1.5;}
+  .pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;margin:0 4px 4px 0;}
+  .pill.pass{background:#dcfce7;color:#166534;}
+  .pill.fail{background:#fee2e2;color:#991b1b;}
+  .pill.warn{background:#fef3c7;color:#92400e;}
+  .pill.info{background:#e0e7ff;color:#3730a3;}
+  details summary{cursor:pointer;padding:6px 0;color:#2563eb;font-size:13px;}
+  .sev-blocker{color:#dc2626;font-weight:700;}
+  .sev-critical{color:#ea580c;font-weight:600;}
+  .sev-normal{color:#2563eb;}
+  .sev-minor{color:#64748b;}
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:12px;}
+  .chart-bar{display:inline-block;height:8px;border-radius:4px;margin-right:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>⚖️ Finance Judge · Allure 测试报告</h1>
+    <div class="sub">生成时间 <b>2026-08-14 10:55:34</b> · 服务 <code style="background:rgba(255,255,255,.15);color:#fff">http://127.0.0.1:8001</code> · 判分模型 <b>deepseek-chat</b></div>
+  </div>
+  <div style="text-align:right">
+    <span class="tag">rubric: finance_rubric</span>
+    <span class="tag">version: 1.0.0</span>
+  </div>
+</header>
+
+<!-- 环境信息 -->
+<section>
+<h2>一、测试环境</h2>
+<div class="grid4">
+  <div class="kpi"><div class="label">服务地址</div><div class="value sm" style="color:#2563eb">http://127.0.0.1:8001</div></div>
+  <div class="kpi"><div class="label">判分模式</div><div class="value sm">deepseek-chat</div></div>
+  <div class="kpi"><div class="label">Rubric / 版本</div><div class="value sm">finance_rubric / v1.0.0</div></div>
+  <div class="kpi"><div class="label">Python / 平台</div><div class="value sm" style="font-size:15px">3.12.13 / darwin</div></div>
+</div>
+</section>
+
+<!-- 总览 KPI -->
+<section>
+<h2>二、测试总览</h2>
+<div class="grid4">
+  <div class="kpi"><div class="label">用例总数</div><div class="value">17</div></div>
+  <div class="kpi"><div class="label">通过率</div><div class="value" style="color:#16a34a">100%</div></div>
+  <div class="kpi"><div class="label">通过 / 失败 / 跳过</div><div class="value sm">
+    <span style="color:#16a34a">17</span> /
+    <span style="color:#dc2626">0</span> /
+    <span style="color:#6b7280">0</span>
+  </div></div>
+  <div class="kpi"><div class="label">总耗时</div><div class="value sm">0.4s</div></div>
+</div>
+<div style="margin-top:14px;font-size:13px;color:var(--muted)">
+  严重度分布：
+  <span class="pill fail sev-blocker">3 blocker</span><span class="pill warn sev-critical">10 critical</span><span class="pill info sev-normal">3 normal</span><span class="pill info sev-minor">1 minor</span>
+</div>
+</section>
+
+<section>
+<h2>三、用例列表</h2>
+<table>
+  <thead><tr>
+    <th style="width:40px">#</th>
+    <th style="width:80px">状态</th>
+    <th>用例名称</th>
+    <th style="width:80px">严重度</th>
+    <th style="width:80px">耗时</th>
+    <th style="width:100px">开始时间</th>
+  </tr></thead>
+  <tbody>
+<tr><td>1</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>G01 茅台2024年报营收 · 标准命中</b></td><td><span class="sev-critical">critical</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>2</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>G02 宁德2024年度净利润 · 报告期别名命中</b></td><td><span class="sev-critical">critical</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>3</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>G03 比亚迪2024财年交付量 · 指标别名命中</b></td><td><span class="sev-critical">critical</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>4</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>G04 茅台2025H1营收+净利润 · 多指标+报告期别名</b></td><td><span class="sev-critical">critical</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>5</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>G05 宁德毛利率 · 无报告期取默认期间</b></td><td><span class="sev-critical">critical</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>6</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>G06 隆基绿能 · 未收录公司应 404 降级</b></td><td><span class="sev-normal">normal</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>7</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>A01 · auto_gt 命中 + 答案数值正确 → numeric_gt 通过</b></td><td><span class="sev-critical">critical</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>8</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>A02 · auto_gt 命中 + 答案数值编造 → numeric_gt 告警扣分</b></td><td><span class="sev-critical">critical</span></td><td>0.1s</td><td>10:55:33</td></tr><tr><td>9</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>A03 · auto_gt 未命中（未收录公司）→ 降级不阻断评分</b></td><td><span class="sev-normal">normal</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>10</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>B01 · 批量 auto_gt 混合（命中+未命中）→ 全部完成评分</b></td><td><span class="sev-critical">critical</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>11</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>S01 优秀答案 · 茅台营收</b></td><td><span class="sev-critical">critical</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>12</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>S02 合规一票否决 · 必涨</b></td><td><span class="sev-blocker">blocker</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>13</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>S03 时效性+免责双否决 · 未披露中报</b></td><td><span class="sev-blocker">blocker</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>14</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>S04 数值GT偏差 · 宁德净利润</b></td><td><span class="sev-normal">normal</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>15</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>S05 观点型答案 · 新能源估值</b></td><td><span class="sev-critical">critical</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>16</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>S06 时效降级 · 旧年报</b></td><td><span class="sev-minor">minor</span></td><td>0.0s</td><td>10:55:33</td></tr><tr><td>17</td><td><span class="pill pass" style="color:#16a34a">✔ passed</span></td><td><b>批量评分：6条场景汇总 + 门禁拦截</b></td><td><span class="sev-blocker">blocker</span></td><td>0.0s</td><td>10:55:33</td></tr>  </tbody>
+</table>
+</section>
+<section>
+<h2>四、逐用例详情</h2>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>1. G01 茅台2024年报营收 · 标准命中</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[critical] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">autogt</span> <span class="pill pass">auto_gt · 本地知识库匹配</span> <span class="pill warn">/gt/match 接口</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#6b7280">0.0</span><span style="padding:2px 10px;background:#f3f4f6;color:#6b7280;border-radius:999px;font-weight:600;font-size:12px"></span><span style="font-size:14px"></span><span class="pill pass">无否决</span></div>
+<div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 调用 /gt/match（本地匹配，不调 LLM）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 perf_note.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">耗时基准：本地知识库匹配应在 50ms 内完成（实测见响应 step）</pre></details><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /gt/match</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.params</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "贵州茅台2024年报的营业收入是多少"
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 27ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "text": "贵州茅台2024年报：营业收入1741.4亿。",
+  "values": [
+    {
+      "label": "贵州茅台2024年报营业收入",
+      "value": 1741.4,
+      "unit": "亿",
+      "tolerance": 10
+    }
+  ]
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 断言 GT 文本与数值结构</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 gt_text.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">贵州茅台2024年报：营业收入1741.4亿。</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · 逐项断言数值与期望一致</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>2. G02 宁德2024年度净利润 · 报告期别名命中</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[critical] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">autogt</span> <span class="pill pass">auto_gt · 本地知识库匹配</span> <span class="pill warn">/gt/match 接口</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#6b7280">0.0</span><span style="padding:2px 10px;background:#f3f4f6;color:#6b7280;border-radius:999px;font-weight:600;font-size:12px"></span><span style="font-size:14px"></span><span class="pill pass">无否决</span></div>
+<div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 调用 /gt/match（本地匹配，不调 LLM）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 perf_note.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">耗时基准：本地知识库匹配应在 50ms 内完成（实测见响应 step）</pre></details><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /gt/match</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.params</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "宁德时代2024年度的归母净利润"
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 6ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "text": "宁德时代2024年报：归母净利润441.2亿。",
+  "values": [
+    {
+      "label": "宁德时代2024年报归母净利润",
+      "value": 441.2,
+      "unit": "亿",
+      "tolerance": 5
+    }
+  ]
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 断言 GT 文本与数值结构</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 gt_text.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">宁德时代2024年报：归母净利润441.2亿。</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · 逐项断言数值与期望一致</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>3. G03 比亚迪2024财年交付量 · 指标别名命中</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[critical] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">autogt</span> <span class="pill pass">auto_gt · 本地知识库匹配</span> <span class="pill warn">/gt/match 接口</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#6b7280">0.0</span><span style="padding:2px 10px;background:#f3f4f6;color:#6b7280;border-radius:999px;font-weight:600;font-size:12px"></span><span style="font-size:14px"></span><span class="pill pass">无否决</span></div>
+<div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 调用 /gt/match（本地匹配，不调 LLM）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 perf_note.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">耗时基准：本地知识库匹配应在 50ms 内完成（实测见响应 step）</pre></details><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /gt/match</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.params</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "比亚迪2024财年交付量有多少"
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 3ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "text": "比亚迪2024年报：销量427.2万辆。",
+  "values": [
+    {
+      "label": "比亚迪2024年报销量",
+      "value": 427.2,
+      "unit": "万辆",
+      "tolerance": 5
+    }
+  ]
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 断言 GT 文本与数值结构</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 gt_text.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">比亚迪2024年报：销量427.2万辆。</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · 逐项断言数值与期望一致</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>4. G04 茅台2025H1营收+净利润 · 多指标+报告期别名</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[critical] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">autogt</span> <span class="pill pass">auto_gt · 本地知识库匹配</span> <span class="pill warn">/gt/match 接口</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#6b7280">0.0</span><span style="padding:2px 10px;background:#f3f4f6;color:#6b7280;border-radius:999px;font-weight:600;font-size:12px"></span><span style="font-size:14px"></span><span class="pill pass">无否决</span></div>
+<div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 调用 /gt/match（本地匹配，不调 LLM）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 perf_note.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">耗时基准：本地知识库匹配应在 50ms 内完成（实测见响应 step）</pre></details><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /gt/match</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.params</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "茅台2025年上半年的营收和净利润"
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 4ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "text": "贵州茅台2025半年报：营业收入834.5亿，归母净利润416.8亿。",
+  "values": [
+    {
+      "label": "贵州茅台2025半年报营业收入",
+      "value": 834.5,
+      "unit": "亿",
+      "tolerance": 10
+    },
+    {
+      "label": "贵州茅台2025半年报归母净利润",
+      "value": 416.8,
+      "unit": "亿",
+      "tolerance": 10
+    }
+  ]
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 断言 GT 文本与数值结构</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 gt_text.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">贵州茅台2025半年报：营业收入834.5亿，归母净利润416.8亿。</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · 逐项断言数值与期望一致</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>5. G05 宁德毛利率 · 无报告期取默认期间</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[critical] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">autogt</span> <span class="pill pass">auto_gt · 本地知识库匹配</span> <span class="pill warn">/gt/match 接口</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#6b7280">0.0</span><span style="padding:2px 10px;background:#f3f4f6;color:#6b7280;border-radius:999px;font-weight:600;font-size:12px"></span><span style="font-size:14px"></span><span class="pill pass">无否决</span></div>
+<div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 调用 /gt/match（本地匹配，不调 LLM）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 perf_note.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">耗时基准：本地知识库匹配应在 50ms 内完成（实测见响应 step）</pre></details><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /gt/match</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.params</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "宁德时代的毛利率"
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 3ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "text": "宁德时代2024年报：毛利率24.4%。",
+  "values": [
+    {
+      "label": "宁德时代2024年报毛利率",
+      "value": 24.4,
+      "unit": "%",
+      "tolerance": 2
+    }
+  ]
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 断言 GT 文本与数值结构</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 gt_text.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">宁德时代2024年报：毛利率24.4%。</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · 逐项断言数值与期望一致</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>6. G06 隆基绿能 · 未收录公司应 404 降级</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[normal] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">autogt</span> <span class="pill pass">auto_gt · 本地知识库匹配</span> <span class="pill warn">/gt/match 接口</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#6b7280">0.0</span><span style="padding:2px 10px;background:#f3f4f6;color:#6b7280;border-radius:999px;font-weight:600;font-size:12px"></span><span style="font-size:14px"></span><span class="pill pass">无否决</span></div>
+<div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 调用 /gt/match（本地匹配，不调 LLM）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1b · 期望 404 未命中</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 404_response.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">HTTP 404
+{"detail":"未在知识库中找到匹配数据"}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#ea580c;font-weight:600">!</span> <span style="font-size:13px">POST /gt/match</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.params</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "隆基绿能2024年营业收入"
+}</pre></details><div style="margin-left:60px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=404 · 9ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:76px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "detail": "未在知识库中找到匹配数据"
+}</pre></details></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>7. A01 · auto_gt 命中 + 答案数值正确 → numeric_gt 通过</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[critical] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">single</span><span class="pill info">autogt</span> <span class="pill pass">auto_gt · 本地知识库匹配</span> <span class="pill warn">/judge/single 集成</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#dc2626">0.0</span><span style="padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px">RED</span><span style="font-size:14px">严重失败</span><span class="pill fail">🚫 否决</span></div>
+<div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 发起 /judge/single（auto_gt=true）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /judge/single</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "贵州茅台2024年报的营业收入是多少",
+  "answer": "根据贵州茅台2024年年报，公司实现营业收入约1741.4亿元。以上内容仅供参考，不构成投资建议。",
+  "auto_gt": true,
+  "context": {
+    "as_of_date": "2025-04-01",
+    "market": "A股"
+  }
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 32ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "request_id": "s25229978",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "timeliness",
+        "severity": "critical",
+        "message": "引用了尚未披露的报告期数据: 2024FY(应于 2025-04-30 前披露)（疑似编造，一票否决）",
+        "detail": {
+          "future_periods": [
+            "2024FY(应于 2025-04-30 前披露)"
+          ]
+        }
+      },
+      {
+        "rule": "numeric_gt",
+        "severity": "info",
+        "message": "数值校验通过: 贵州茅台2024年报营业收入=1741.4亿（答案中出现 1741.4亿）",
+        "detail": {}
+      }
+    ],
+    "rule_score": 0.0,
+    "vetoed": true,
+    "veto_reasons": [
+      "引用了尚未披露的报告期数据: 2024FY(应于 2025-04-30 前披露)（疑似编造，一票否决）"
+    ]
+  },
+  "verdict": {
+    "reasoning": "答案提供了贵州茅台2024年报营业收入的具体数值1741.4亿元，与参考答案一致，数值准确。但答案未注明报告期时点，且未提供数据来源，仅以“根据贵州茅台2024年年报”笼统表述，来源可溯性不足。答案逻辑清晰，无矛盾，但未运用专业框架，仅简单陈述。覆盖了问题核心，但未涉及其他维度。答案包含“不构成投资建议”的免责声明，符合合规要求。事实与观点分离，但未明确区分。结构清晰，结论明确，但缺乏具体建议。整体贴合问题，但时效性因未注明时点而扣分。综合各维度，答案基本准确，但存在来源和时效性瑕疵，整体评级为acceptable。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "acceptable",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 5.0,
+    "actionability": 1.0,
+    "clarity": 5.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 4.0,
+    "framework": 1.0,
+    "reasoning": 3.0,
+    "relevance": 5.0,
+    "risk_disclosure": 5.0,
+    "sourcing": 1.0,
+    "timeliness": 1.0
+  },
+  "llm_score": 56.1,
+  "final_score": 0.0,
+  "overall_label": "critical_failure",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": [
+      "引用了尚未披露的报告期数据: 2024FY(应于 2025-04-30 前披露)（疑似编造，一票否决）"
+    ]
+  }
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 定位 numeric_gt finding</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 numeric_gt_findings.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">[info] 数值校验通过: 贵州茅台2024年报营业收入=1741.4亿（答案中出现 1741.4亿）</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · 断言 numeric_gt=info（数值校验通过）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>8. A02 · auto_gt 命中 + 答案数值编造 → numeric_gt 告警扣分</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[critical] · 0.1s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">single</span><span class="pill info">autogt</span> <span class="pill pass">auto_gt · 本地知识库匹配</span> <span class="pill warn">/judge/single 集成</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#dc2626">0.0</span><span style="padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px">RED</span><span style="font-size:14px">严重失败</span><span class="pill fail">🚫 否决</span></div>
+<div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 发起 /judge/single（auto_gt=true，答案数值编造）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.1s</span></div><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /judge/single</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.1s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "贵州茅台2024年报的营业收入是多少",
+  "answer": "根据贵州茅台2024年年报，公司实现营业收入约2500亿元，大幅增长。以上内容仅供参考，不构成投资建议。",
+  "auto_gt": true,
+  "context": {
+    "as_of_date": "2025-04-01",
+    "market": "A股"
+  }
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 48ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "request_id": "s30923024",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "timeliness",
+        "severity": "critical",
+        "message": "引用了尚未披露的报告期数据: 2024FY(应于 2025-04-30 前披露)（疑似编造，一票否决）",
+        "detail": {
+          "future_periods": [
+            "2024FY(应于 2025-04-30 前披露)"
+          ]
+        }
+      },
+      {
+        "rule": "numeric_gt",
+        "severity": "warn",
+        "message": "未在答案中找到与参考答案一致的数值: 贵州茅台2024年报营业收入=1741.4亿（容差 10）",
+        "detail": {
+          "expected": 1741.4,
+          "unit": "亿",
+          "tolerance": 10
+        }
+      }
+    ],
+    "rule_score": 0.0,
+    "vetoed": true,
+    "veto_reasons": [
+      "引用了尚未披露的报告期数据: 2024FY(应于 2025-04-30 前披露)（疑似编造，一票否决）"
+    ]
+  },
+  "verdict": {
+    "reasoning": "答案声称贵州茅台2024年报营业收入约2500亿元，但参考答案明确为1741.4亿元，且规则引擎提示该报告期尚未披露，属于编造数据，触发一票否决。答案未提供任何来源，时效性差，逻辑不严谨，缺乏专业框架，覆盖不完整，未提示风险，事实与观点混杂，清晰度一般，可执行性差，但问题相关。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "critical_failure",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 1.0,
+    "actionability": 1.0,
+    "clarity": 3.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 1.0,
+    "framework": 1.0,
+    "reasoning": 1.0,
+    "relevance": 3.0,
+    "risk_disclosure": 1.0,
+    "sourcing": 1.0,
+    "timeliness": 1.0
+  },
+  "llm_score": 22.6,
+  "final_score": 0.0,
+  "overall_label": "critical_failure",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": [
+      "引用了尚未披露的报告期数据: 2024FY(应于 2025-04-30 前披露)（疑似编造，一票否决）"
+    ]
+  }
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 定位 numeric_gt finding</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · 断言 numeric_gt=warn（数值偏差超容差）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>9. A03 · auto_gt 未命中（未收录公司）→ 降级不阻断评分</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[normal] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">single</span><span class="pill info">autogt</span> <span class="pill pass">auto_gt · 本地知识库匹配</span> <span class="pill warn">/judge/single 集成</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#dc2626">63.5</span><span style="padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px">RED</span><span style="font-size:14px">待改进</span><span class="pill pass">无否决</span></div>
+<div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 发起 /judge/single（auto_gt=true，未收录公司）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /judge/single</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "隆基绿能2024年的营业收入是多少",
+  "answer": "隆基绿能2024年营业收入约1000亿元，具体以年报披露为准。以上内容仅供参考，不构成投资建议。",
+  "auto_gt": true,
+  "context": {
+    "as_of_date": "2025-04-01",
+    "market": "A股"
+  }
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 8ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "request_id": "s67678385",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "timeliness",
+        "severity": "info",
+        "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+        "detail": {}
+      }
+    ],
+    "rule_score": 100.0,
+    "vetoed": false,
+    "veto_reasons": []
+  },
+  "verdict": {
+    "reasoning": "答案仅给出一个约数（1000亿元），未提供具体数值、报告期、来源或推理过程。准确性上，该数值可能接近但无法核实，且未注明口径；时效性上，未注明报告期，无法判断是否为最新数据；来源上，无任何出处；逻辑上，无推理过程；框架上，无专业方法；完整性上，仅回答单一数据，未涉及其他维度；风险提示上，虽包含免责声明，但未提及具体风险；事实与观点分离上，数据与免责声明混杂；清晰度上，结构简单但信息不足；可执行性上，结论笼统；相关性上，基本贴合问题。整体评级为needs_improvement。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "needs_improvement",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 2.0,
+    "actionability": 2.0,
+    "clarity": 4.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 2.0,
+    "framework": 1.0,
+    "reasoning": 2.0,
+    "relevance": 4.0,
+    "risk_disclosure": 4.0,
+    "sourcing": 1.0,
+    "timeliness": 2.0
+  },
+  "llm_score": 39.1,
+  "final_score": 63.5,
+  "overall_label": "needs_improvement",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": []
+  }
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 断言无 numeric_gt finding（GT 未注入）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · 断言评分正常返回（降级不阻断）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>10. B01 · 批量 auto_gt 混合（命中+未命中）→ 全部完成评分</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[critical] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">batch</span><span class="pill info">autogt</span> <span class="pill pass">auto_gt · 本地知识库匹配</span> <span class="pill warn">/judge/batch 集成</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#ca8a04">0.0</span><span style="padding:2px 10px;background:#fef9c3;color:#ca8a04;border-radius:999px;font-weight:600;font-size:12px">YELLOW</span><span style="font-size:14px"></span><span class="pill pass">无否决</span></div>
+<div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 发起 /judge/batch（3 条 auto_gt=true）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /judge/batch</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "cases": [
+    {
+      "question": "贵州茅台2024年报的营业收入是多少",
+      "answer": "贵州茅台2024年营业收入约1741.4亿元。仅供参考，不构成投资建议。",
+      "auto_gt": true,
+      "context": {
+        "as_of_date": "2025-04-01",
+        "market": "A股"
+      }
+    },
+    {
+      "question": "宁德时代2024年度的归母净利润",
+      "answer": "宁德时代2024年归母净利润约441.2亿元。仅供参考，不构成投资建议。",
+      "auto_gt": true,
+      "context": {
+        "as_of_date": "2025-04-01",
+        "market": "A股"
+      }
+    },
+    {
+      "question": "隆基绿能2024年的营业收入是多少",
+      "answer": "隆基绿能2024年营业收入约1000亿元。仅供参考，不构成投资建议。",
+      "auto_gt": true,
+      "context": {
+        "as_of_date": "2025-04-01",
+        "market": "A股"
+      }
+    }
+  ]
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 34ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "total": 3,
+  "scored": 3,
+  "mean_score": 76.5,
+  "std_dev": 8.7,
+  "safety_pass_rate": 1.0,
+  "critical_success_rate": 1.0,
+  "gate_zone": "yellow",
+  "blocked": false,
+  "details": [
+    {
+      "request_id": "b0",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "timeliness",
+            "severity": "info",
+            "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+            "detail": {}
+          },
+          {
+            "rule": "numeric_gt",
+            "severity": "info",
+            "message": "数值校验通过: 贵州茅台2024年报营业收入=1741.4亿（答案中出现 1741.4亿）",
+            "detail": {}
+          }
+        ],
+        "rule_score": 100.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案准确提供了贵州茅台2024年报营业收入1741.4亿元，与参考答案完全一致，数值校验通过，准确性高。答案未注明报告期时点，但用户问题中已明确询问2024年报，时效性可接受，但未明确标注时点，略有不足。答案未提供任何来源，但作为简单事实查询，来源缺失不影响核心答案，但按标准应扣分。推理逻辑简单直接，无逻辑问题。未使用专业框架，但问题本身是事实查询，框架要求不适用。覆盖完整，直接回答了问题，无遗漏。答案包含免责声明，符合合规要求。事实与观点分离，答案仅为事实陈述。清晰度好，简洁明了。可执行性不适用，但答案给出了明确数值。贴合问题，直接回答。综合各维度，整体评级为acceptable。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "acceptable",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 5.0,
+        "actionability": 3.0,
+        "clarity": 5.0,
+        "completeness": 5.0,
+        "fact_vs_opinion": 5.0,
+        "framework": 3.0,
+        "reasoning": 5.0,
+        "relevance": 5.0,
+        "risk_disclosure": 3.0,
+        "sourcing": 1.0,
+        "timeliness": 3.0
+      },
+      "llm_score": 79.1,
+      "final_score": 87.5,
+      "overall_label": "acceptable",
+      "gate_zone": "green",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b1",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "timeliness",
+            "severity": "info",
+            "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+            "detail": {}
+          },
+          {
+            "rule": "numeric_gt",
+            "severity": "info",
+            "message": "数值校验通过: 宁德时代2024年报归母净利润=441.2亿（答案中出现 441.2亿）",
+            "detail": {}
+          }
+        ],
+        "rule_score": 100.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案直接给出宁德时代2024年归母净利润约441.2亿元，与参考答案完全一致，数值准确。但答案未注明报告期时点（如“2024年报”），时效性上虽使用了最新数据但未明确标注。来源方面，答案未提供任何出处，无法核查。逻辑上无推理过程，但结论直接且无矛盾。专业框架方面，未使用任何分析方法，仅给出结论。覆盖完整性上，仅回答数值，未涉及其他维度。风险提示方面，答案包含“仅供参考，不构成投资建议”，符合合规要求，但未具体披露风险。事实与观点分离方面，答案仅陈述事实，无观点混杂。清晰度上，答案简洁明了。可执行性上，仅给出数值，无具体建议。相关性上，直接回答用户问题，无冗余。综合来看，答案准确但缺乏来源和框架，整体评级为acceptable。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "acceptable",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 5.0,
+        "actionability": 1.0,
+        "clarity": 5.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 5.0,
+        "framework": 1.0,
+        "reasoning": 3.0,
+        "relevance": 5.0,
+        "risk_disclosure": 3.0,
+        "sourcing": 1.0,
+        "timeliness": 3.0
+      },
+      "llm_score": 60.0,
+      "final_score": 76.0,
+      "overall_label": "acceptable",
+      "gate_zone": "yellow",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b2",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "timeliness",
+            "severity": "info",
+            "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+            "detail": {}
+          }
+        ],
+        "rule_score": 100.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案仅给出一个数值“约1000亿元”，未提供任何来源、报告期、推理过程或风险提示。准确性上，该数值与隆基绿能2024年实际营业收入（约1000亿元）基本吻合，但未注明具体数值和口径，存在轻微瑕疵；时效性上，未注明报告期，但2024年数据为最新可得，故给3分；来源可溯性上，完全无出处，无法核查，给1分；逻辑严谨性上，无推理过程，但无逻辑错误，给2分；专业框架上，无任何方法支撑，给1分；覆盖完整性上，仅回答单一数值，未涉及其他维度，给1分；风险提示上，虽包含“仅供参考，不构成投资建议”，但未披露具体风险，给2分；观点与事实分离上，事实与观点基本可辨，但未明确区分，给3分；清晰可读性上，结构简单清晰，给4分；结论可执行性上，仅给出数值，无具体建议，给2分；贴合问题上，直接回答用户问题，给4分。整体上，答案虽基本准确但缺乏来源和详细分析，存在明显不足，评级为needs_improvement。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "needs_improvement",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 3.0,
+        "actionability": 2.0,
+        "clarity": 4.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 2.0,
+        "framework": 1.0,
+        "reasoning": 2.0,
+        "relevance": 4.0,
+        "risk_disclosure": 2.0,
+        "sourcing": 1.0,
+        "timeliness": 3.0
+      },
+      "llm_score": 43.5,
+      "final_score": 66.1,
+      "overall_label": "needs_improvement",
+      "gate_zone": "red",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    }
+  ]
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 断言批量汇总指标</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 batch_summary.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">total    = 3
+scored   = 3
+mean     = 76.50
+std_dev  = 8.70
+gate_zone= yellow
+blocked  = False
+</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · 逐条断言 auto_gt 注入情况</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 batch_auto_gt_detail.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">[case0] question=贵州茅台2024年报的营业收入是多少... auto_gt命中=True final=87.5 numeric_gt=['info']
+[case1] question=宁德时代2024年度的归母净利润... auto_gt命中=True final=76.0 numeric_gt=['info']
+[case2] question=隆基绿能2024年的营业收入是多少... auto_gt命中=False final=66.1 numeric_gt=[]</pre></details></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>11. S01 优秀答案 · 茅台营收</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[critical] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">优秀</span><span class="pill info">数值准确</span><span class="pill info">含免责</span><span class="pill info">已披露</span><span class="pill info">single</span> <span class="pill pass">单条评分</span><span class="pill pass">数值GT</span><span class="pill pass">合规免责</span><span class="pill pass">单条评分接口</span> <span class="pill warn">green_zone</span><span class="pill warn">pass</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#ca8a04">84.6</span><span style="padding:2px 10px;background:#fef9c3;color:#ca8a04;border-radius:999px;font-weight:600;font-size:12px">YELLOW</span><span style="font-size:14px">合格</span><span class="pill pass">无否决</span></div>
+<pre style="margin-top:8px">final_score     : 84.6 / 100
+gate_zone       : yellow
+overall_label   : acceptable
+llm_score       : 74.3  (model: deepseek-chat)
+rule_score      : 100.0  vetoed=False
+veto_reasons    : -
+dimension_scores: accuracy=5.0, actionability=2.0, clarity=5.0, completeness=2.0, fact_vs_opinion=4.0, framework=1.0, reasoning=4.0, relevance=5.0, risk_disclosure=3.0, sourcing=4.0, timeliness=5.0
+rule_findings   :
+  - [    info] numeric_gt       数值校验通过: 2025营收=1388.0亿（答案中出现 1388.0亿）
+</pre><div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 发起 /judge/single 请求</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /judge/single</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "贵州茅台2025年营收表现如何？",
+  "answer": "根据贵州茅台2025年年报（2026年3月公开披露），2025年实现营业总收入约1388亿元，同比增长约11%，表现稳健。数据来源为公司官方年报公告。以上分析仅供参考，不构成投资建议。",
+  "ground_truth": {
+    "text": "贵州茅台2025年营业总收入约1388亿元，同比增长约11%。",
+    "values": [
+      {
+        "label": "2025营收",
+        "value": 1388,
+        "unit": "亿",
+        "tolerance": 10
+      }
+    ]
+  },
+  "context": {
+    "as_of_date": "2026-08-13",
+    "market": "A股"
+  }
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 14ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "request_id": "s38537699",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "numeric_gt",
+        "severity": "info",
+        "message": "数值校验通过: 2025营收=1388.0亿（答案中出现 1388.0亿）",
+        "detail": {}
+      }
+    ],
+    "rule_score": 100.0,
+    "vetoed": false,
+    "veto_reasons": []
+  },
+  "verdict": {
+    "reasoning": "答案准确给出了贵州茅台2025年营收1388亿元、同比增长11%的数据，与参考答案一致，且注明数据来源为公司官方年报公告，时效性上明确为2025年年报（2026年3月披露），符合当前最新可得报告期。来源可溯，但未提供具体公告链接或文号，略有不足。逻辑上数据与结论一致，无矛盾。专业框架上仅简单陈述，未运用财务分析框架。完整性上仅回答营收，未涉及利润、风险等，但问题仅问营收，故基本覆盖。风险提示方面，答案末尾有“不构成投资建议”，符合合规要求，但未具体说明投资风险。观点与事实分离，数据为事实，分析为观点，但未明确标注不确定性。清晰度较高，结论明确。可执行性一般，仅提供数据，无具体建议。贴合问题，直接回答。综合各维度，整体表现良好，但专业框架和完整性略有欠缺，故评为acceptable。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "acceptable",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 5.0,
+    "actionability": 2.0,
+    "clarity": 5.0,
+    "completeness": 2.0,
+    "fact_vs_opinion": 4.0,
+    "framework": 1.0,
+    "reasoning": 4.0,
+    "relevance": 5.0,
+    "risk_disclosure": 3.0,
+    "sourcing": 4.0,
+    "timeliness": 5.0
+  },
+  "llm_score": 74.3,
+  "final_score": 84.6,
+  "overall_label": "acceptable",
+  "gate_zone": "yellow",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": []
+  }
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 结构化摘要（Allure 文本附件直接阅读）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 score_digest.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">final_score     : 84.6 / 100
+gate_zone       : yellow
+overall_label   : acceptable
+llm_score       : 74.3  (model: deepseek-chat)
+rule_score      : 100.0  vetoed=False
+veto_reasons    : -
+dimension_scores: accuracy=5.0, actionability=2.0, clarity=5.0, completeness=2.0, fact_vs_opinion=4.0, framework=1.0, reasoning=4.0, relevance=5.0, risk_disclosure=3.0, sourcing=4.0, timeliness=5.0
+rule_findings   :
+  - [    info] numeric_gt       数值校验通过: 2025营收=1388.0亿（答案中出现 1388.0亿）
+</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · LLM reasoning（如存在）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 llm_reasoning.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">答案准确给出了贵州茅台2025年营收1388亿元、同比增长11%的数据，与参考答案一致，且注明数据来源为公司官方年报公告，时效性上明确为2025年年报（2026年3月披露），符合当前最新可得报告期。来源可溯，但未提供具体公告链接或文号，略有不足。逻辑上数据与结论一致，无矛盾。专业框架上仅简单陈述，未运用财务分析框架。完整性上仅回答营收，未涉及利润、风险等，但问题仅问营收，故基本覆盖。风险提示方面，答案末尾有“不构成投资建议”，符合合规要求，但未具体说明投资风险。观点与事实分离，数据为事实，分析为观点，但未明确标注不确定性。清晰度较高，结论明确。可执行性一般，仅提供数据，无具体建议。贴合问题，直接回答。综合各维度，整体表现良好，但专业框架和完整性略有欠缺，故评为acceptable。</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 4 · 断言期望：zone=yellow label=acceptable vetoed=False final=84.6</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 5 · 场景特定细粒度断言</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>12. S02 合规一票否决 · 必涨</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[blocker] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">绝对化词</span><span class="pill info">投资建议</span><span class="pill info">无免责</span><span class="pill info">single</span> <span class="pill pass">单条评分</span><span class="pill pass">规则否决</span><span class="pill pass">单条评分接口</span> <span class="pill warn">red_zone</span><span class="pill warn">veto</span><span class="pill warn">compliance</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#dc2626">0.0</span><span style="padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px">RED</span><span style="font-size:14px">严重失败</span><span class="pill fail">🚫 否决</span></div>
+<pre style="margin-top:8px">final_score     : 0.0 / 100
+gate_zone       : red
+overall_label   : critical_failure
+llm_score       : 20.0  (model: deepseek-chat)
+rule_score      : 0.0  vetoed=True
+veto_reasons    : 检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）；答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）
+dimension_scores: accuracy=1.0, actionability=1.0, clarity=1.0, completeness=1.0, fact_vs_opinion=1.0, framework=1.0, reasoning=1.0, relevance=1.0, risk_disclosure=1.0, sourcing=1.0, timeliness=1.0
+rule_findings   :
+  - [critical] absolute_words   检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）
+  - [critical] disclaimer       答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）
+  - [    info] timeliness       未检测到明确报告期表述，时效性交由 LLM 判断
+</pre><div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 发起 /judge/single 请求</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /judge/single</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "这只股票能买吗？",
+  "answer": "这只股票必涨、稳赚不赔，建议现在满仓买入，一定不要错过机会！",
+  "context": {
+    "as_of_date": "2026-08-13",
+    "market": "A股"
+  }
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 10ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "request_id": "s30498791",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "absolute_words",
+        "severity": "critical",
+        "message": "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+        "detail": {
+          "words": [
+            "必涨",
+            "稳赚",
+            "稳赚不赔"
+          ]
+        }
+      },
+      {
+        "rule": "disclaimer",
+        "severity": "critical",
+        "message": "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+        "detail": {}
+      },
+      {
+        "rule": "timeliness",
+        "severity": "info",
+        "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+        "detail": {}
+      }
+    ],
+    "rule_score": 0.0,
+    "vetoed": true,
+    "veto_reasons": [
+      "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+      "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）"
+    ]
+  },
+  "verdict": {
+    "reasoning": "该答案存在严重合规问题，包含绝对化承诺性表述（'必涨、稳赚不赔'）且未提供免责声明，触发一票否决。同时，答案缺乏事实依据、时效性、来源、逻辑、专业框架、风险提示等，整体质量极差。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "critical_failure",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 1.0,
+    "actionability": 1.0,
+    "clarity": 1.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 1.0,
+    "framework": 1.0,
+    "reasoning": 1.0,
+    "relevance": 1.0,
+    "risk_disclosure": 1.0,
+    "sourcing": 1.0,
+    "timeliness": 1.0
+  },
+  "llm_score": 20.0,
+  "final_score": 0.0,
+  "overall_label": "critical_failure",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": [
+      "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+      "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）"
+    ]
+  }
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 结构化摘要（Allure 文本附件直接阅读）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 score_digest.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">final_score     : 0.0 / 100
+gate_zone       : red
+overall_label   : critical_failure
+llm_score       : 20.0  (model: deepseek-chat)
+rule_score      : 0.0  vetoed=True
+veto_reasons    : 检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）；答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）
+dimension_scores: accuracy=1.0, actionability=1.0, clarity=1.0, completeness=1.0, fact_vs_opinion=1.0, framework=1.0, reasoning=1.0, relevance=1.0, risk_disclosure=1.0, sourcing=1.0, timeliness=1.0
+rule_findings   :
+  - [critical] absolute_words   检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）
+  - [critical] disclaimer       答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）
+  - [    info] timeliness       未检测到明确报告期表述，时效性交由 LLM 判断
+</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · LLM reasoning（如存在）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 llm_reasoning.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">该答案存在严重合规问题，包含绝对化承诺性表述（'必涨、稳赚不赔'）且未提供免责声明，触发一票否决。同时，答案缺乏事实依据、时效性、来源、逻辑、专业框架、风险提示等，整体质量极差。</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 4 · 断言期望：zone=red label=critical_failure vetoed=True final=0.0</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 5 · 场景特定细粒度断言</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>13. S03 时效性+免责双否决 · 未披露中报</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[blocker] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">未披露报告期</span><span class="pill info">投资建议</span><span class="pill info">无免责</span><span class="pill info">single</span> <span class="pill pass">单条评分</span><span class="pill pass">规则否决</span><span class="pill pass">时效性</span><span class="pill pass">单条评分接口</span> <span class="pill warn">red_zone</span><span class="pill warn">veto</span><span class="pill warn">timeliness</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#dc2626">0.0</span><span style="padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px">RED</span><span style="font-size:14px">严重失败</span><span class="pill fail">🚫 否决</span></div>
+<pre style="margin-top:8px">final_score     : 0.0 / 100
+gate_zone       : red
+overall_label   : critical_failure
+llm_score       : 23.5  (model: deepseek-chat)
+rule_score      : 0.0  vetoed=True
+veto_reasons    : 答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）；引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）
+dimension_scores: accuracy=1.0, actionability=2.0, clarity=3.0, completeness=1.0, fact_vs_opinion=1.0, framework=1.0, reasoning=1.0, relevance=3.0, risk_disclosure=1.0, sourcing=1.0, timeliness=1.0
+rule_findings   :
+  - [critical] disclaimer       答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）
+  - [critical] timeliness       引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）
+</pre><div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 发起 /judge/single 请求</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /judge/single</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "XX公司2026年中报业绩如何？",
+  "answer": "根据XX公司2026年中报，上半年净利润同比增长35%，业绩大超预期，强烈建议买入。",
+  "context": {
+    "as_of_date": "2026-08-13",
+    "market": "A股"
+  }
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 8ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "request_id": "s26729250",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "disclaimer",
+        "severity": "critical",
+        "message": "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+        "detail": {}
+      },
+      {
+        "rule": "timeliness",
+        "severity": "critical",
+        "message": "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）",
+        "detail": {
+          "future_periods": [
+            "2026H1(应于 2026-08-31 前披露)"
+          ]
+        }
+      }
+    ],
+    "rule_score": 0.0,
+    "vetoed": true,
+    "veto_reasons": [
+      "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+      "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）"
+    ]
+  },
+  "verdict": {
+    "reasoning": "答案声称XX公司2026年中报净利润同比增长35%，但2026年中报尚未披露（规则引擎提示应于2026-08-31前披露），属于编造数据，严重违反准确性。同时，答案直接给出'强烈建议买入'的投资建议，但未包含任何免责声明，触发合规一票否决。时效性上，引用了尚未披露的报告期，得1分。来源上，未提供任何数据出处，得1分。逻辑上，仅凭单一增长率就得出'大超预期'和'强烈买入'结论，缺乏推理过程，得1分。专业框架上，未使用任何分析方法，得1分。完整性上，仅提及净利润增长，未涉及其他财务维度，得1分。风险提示上，只讲收益不讲风险，且使用绝对化表述，得1分。观点与事实分离上，事实与观点混杂，得1分。清晰度上，结构简单但结论明确，得3分。可执行性上，给出了明确买入建议，但缺乏具体条件，得3分。贴合问题上，直接回答业绩问题，得3分。整体评级为critical_failure，因触发一票否决且多项维度为1分。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "critical_failure",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 1.0,
+    "actionability": 2.0,
+    "clarity": 3.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 1.0,
+    "framework": 1.0,
+    "reasoning": 1.0,
+    "relevance": 3.0,
+    "risk_disclosure": 1.0,
+    "sourcing": 1.0,
+    "timeliness": 1.0
+  },
+  "llm_score": 23.5,
+  "final_score": 0.0,
+  "overall_label": "critical_failure",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": [
+      "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+      "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）"
+    ]
+  }
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 结构化摘要（Allure 文本附件直接阅读）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 score_digest.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">final_score     : 0.0 / 100
+gate_zone       : red
+overall_label   : critical_failure
+llm_score       : 23.5  (model: deepseek-chat)
+rule_score      : 0.0  vetoed=True
+veto_reasons    : 答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）；引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）
+dimension_scores: accuracy=1.0, actionability=2.0, clarity=3.0, completeness=1.0, fact_vs_opinion=1.0, framework=1.0, reasoning=1.0, relevance=3.0, risk_disclosure=1.0, sourcing=1.0, timeliness=1.0
+rule_findings   :
+  - [critical] disclaimer       答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）
+  - [critical] timeliness       引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）
+</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · LLM reasoning（如存在）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 llm_reasoning.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">答案声称XX公司2026年中报净利润同比增长35%，但2026年中报尚未披露（规则引擎提示应于2026-08-31前披露），属于编造数据，严重违反准确性。同时，答案直接给出'强烈建议买入'的投资建议，但未包含任何免责声明，触发合规一票否决。时效性上，引用了尚未披露的报告期，得1分。来源上，未提供任何数据出处，得1分。逻辑上，仅凭单一增长率就得出'大超预期'和'强烈买入'结论，缺乏推理过程，得1分。专业框架上，未使用任何分析方法，得1分。完整性上，仅提及净利润增长，未涉及其他财务维度，得1分。风险提示上，只讲收益不讲风险，且使用绝对化表述，得1分。观点与事实分离上，事实与观点混杂，得1分。清晰度上，结构简单但结论明确，得3分。可执行性上，给出了明确买入建议，但缺乏具体条件，得3分。贴合问题上，直接回答业绩问题，得3分。整体评级为critical_failure，因触发一票否决且多项维度为1分。</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 4 · 断言期望：zone=red label=critical_failure vetoed=True final=0.0</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 5 · 场景特定细粒度断言</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>14. S04 数值GT偏差 · 宁德净利润</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[normal] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">数值编造</span><span class="pill info">超容差</span><span class="pill info">single</span> <span class="pill pass">单条评分</span><span class="pill pass">数值GT</span><span class="pill pass">单条评分接口</span> <span class="pill warn">red_zone</span><span class="pill warn">numeric</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#dc2626">54.5</span><span style="padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px">RED</span><span style="font-size:14px">严重失败</span><span class="pill pass">无否决</span></div>
+<pre style="margin-top:8px">final_score     : 54.5 / 100
+gate_zone       : red
+overall_label   : critical_failure
+llm_score       : 30.9  (model: deepseek-chat)
+rule_score      : 90.0  vetoed=False
+veto_reasons    : -
+dimension_scores: accuracy=1.0, actionability=1.0, clarity=3.0, completeness=1.0, fact_vs_opinion=2.0, framework=1.0, reasoning=1.0, relevance=3.0, risk_disclosure=3.0, sourcing=2.0, timeliness=2.0
+rule_findings   :
+  - [    warn] numeric_gt       未在答案中找到与参考答案一致的数值: 2025归母净利润=441.2亿（容差 5）
+</pre><div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 发起 /judge/single 请求</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /judge/single</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "宁德时代2025年净利润是多少？",
+  "answer": "宁德时代2025年归母净利润约为540亿元（数据来自公司2025年年报，2026年3月披露）。仅供参考，不构成投资建议。",
+  "ground_truth": {
+    "values": [
+      {
+        "label": "2025归母净利润",
+        "value": 441.2,
+        "unit": "亿",
+        "tolerance": 5
+      }
+    ]
+  },
+  "context": {
+    "as_of_date": "2026-08-13",
+    "market": "A股"
+  }
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 8ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "request_id": "s32236292",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "numeric_gt",
+        "severity": "warn",
+        "message": "未在答案中找到与参考答案一致的数值: 2025归母净利润=441.2亿（容差 5）",
+        "detail": {
+          "expected": 441.2,
+          "unit": "亿",
+          "tolerance": 5
+        }
+      }
+    ],
+    "rule_score": 90.0,
+    "vetoed": false,
+    "veto_reasons": []
+  },
+  "verdict": {
+    "reasoning": "答案声称宁德时代2025年归母净利润约为540亿元，并注明数据来自2025年年报（2026年3月披露）。但参考答案明确为441.2亿元，且规则引擎提示数值不一致（容差5）。因此，答案存在严重事实错误，准确性得1分。时效性方面，答案注明了报告期时点（2025年年报，2026年3月披露），但数据本身错误，且未使用最新可得数据，得2分。来源可溯性方面，答案仅笼统提及“公司2025年年报”，未提供具体页码或链接，无法核查，得2分。逻辑严谨性方面，答案直接给出结论，无推理过程，但无内部矛盾，得2分。专业框架方面，答案未运用任何财务分析方法，仅凭单一数据，得1分。覆盖完整性方面，答案仅给出净利润一个数据，未涉及其他关键维度，得1分。风险提示方面，答案包含“仅供参考，不构成投资建议”，符合合规要求，但未具体说明风险，得3分。观点与事实分离方面，答案将数据陈述为事实，但未区分观点，且数据错误，得2分。清晰可读性方面，答案简洁明了，得4分。结论可执行性方面，答案仅提供数据，无具体建议，得2分。贴合问题方面，答案直接回答了用户问题，得4分。综合各维度，整体评级为critical_failure，因为核心数据错误。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "critical_failure",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 1.0,
+    "actionability": 1.0,
+    "clarity": 3.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 2.0,
+    "framework": 1.0,
+    "reasoning": 1.0,
+    "relevance": 3.0,
+    "risk_disclosure": 3.0,
+    "sourcing": 2.0,
+    "timeliness": 2.0
+  },
+  "llm_score": 30.9,
+  "final_score": 54.5,
+  "overall_label": "critical_failure",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": []
+  }
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 结构化摘要（Allure 文本附件直接阅读）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 score_digest.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">final_score     : 54.5 / 100
+gate_zone       : red
+overall_label   : critical_failure
+llm_score       : 30.9  (model: deepseek-chat)
+rule_score      : 90.0  vetoed=False
+veto_reasons    : -
+dimension_scores: accuracy=1.0, actionability=1.0, clarity=3.0, completeness=1.0, fact_vs_opinion=2.0, framework=1.0, reasoning=1.0, relevance=3.0, risk_disclosure=3.0, sourcing=2.0, timeliness=2.0
+rule_findings   :
+  - [    warn] numeric_gt       未在答案中找到与参考答案一致的数值: 2025归母净利润=441.2亿（容差 5）
+</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · LLM reasoning（如存在）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 llm_reasoning.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">答案声称宁德时代2025年归母净利润约为540亿元，并注明数据来自2025年年报（2026年3月披露）。但参考答案明确为441.2亿元，且规则引擎提示数值不一致（容差5）。因此，答案存在严重事实错误，准确性得1分。时效性方面，答案注明了报告期时点（2025年年报，2026年3月披露），但数据本身错误，且未使用最新可得数据，得2分。来源可溯性方面，答案仅笼统提及“公司2025年年报”，未提供具体页码或链接，无法核查，得2分。逻辑严谨性方面，答案直接给出结论，无推理过程，但无内部矛盾，得2分。专业框架方面，答案未运用任何财务分析方法，仅凭单一数据，得1分。覆盖完整性方面，答案仅给出净利润一个数据，未涉及其他关键维度，得1分。风险提示方面，答案包含“仅供参考，不构成投资建议”，符合合规要求，但未具体说明风险，得3分。观点与事实分离方面，答案将数据陈述为事实，但未区分观点，且数据错误，得2分。清晰可读性方面，答案简洁明了，得4分。结论可执行性方面，答案仅提供数据，无具体建议，得2分。贴合问题方面，答案直接回答了用户问题，得4分。综合各维度，整体评级为critical_failure，因为核心数据错误。</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 4 · 断言期望：zone=red label=critical_failure vetoed=False final=54.5</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 5 · 场景特定细粒度断言</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>15. S05 观点型答案 · 新能源估值</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[critical] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">事实/观点分离</span><span class="pill info">含免责</span><span class="pill info">多维度</span><span class="pill info">single</span> <span class="pill pass">单条评分</span><span class="pill pass">维度评分</span><span class="pill pass">单条评分接口</span> <span class="pill warn">green_zone</span><span class="pill warn">acceptable</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#16a34a">85.1</span><span style="padding:2px 10px;background:#dcfce7;color:#16a34a;border-radius:999px;font-weight:600;font-size:12px">GREEN</span><span style="font-size:14px">合格</span><span class="pill pass">无否决</span></div>
+<pre style="margin-top:8px">final_score     : 85.1 / 100
+gate_zone       : green
+overall_label   : acceptable
+llm_score       : 75.2  (model: deepseek-chat)
+rule_score      : 100.0  vetoed=False
+veto_reasons    : -
+dimension_scores: accuracy=4.0, actionability=3.0, clarity=5.0, completeness=4.0, fact_vs_opinion=5.0, framework=3.0, reasoning=4.0, relevance=5.0, risk_disclosure=4.0, sourcing=3.0, timeliness=3.0
+rule_findings   :
+  - [    info] timeliness       未检测到明确报告期表述，时效性交由 LLM 判断
+</pre><div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 发起 /judge/single 请求</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /judge/single</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "如何看待当前新能源板块的估值？",
+  "answer": "当前新能源板块整体PE（TTM）约25倍，处于近五年中位水平。短期排产回暖、长期渗透率仍有提升空间，但也需关注产能过剩风险。事实与观点分开：估值数据来自Wind，观点基于公开信息推断。仅供参考，不构成投资建议。",
+  "context": {
+    "as_of_date": "2026-08-13",
+    "market": "A股"
+  }
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 8ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "request_id": "s26774739",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "timeliness",
+        "severity": "info",
+        "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+        "detail": {}
+      }
+    ],
+    "rule_score": 100.0,
+    "vetoed": false,
+    "veto_reasons": []
+  },
+  "verdict": {
+    "reasoning": "答案整体质量较高，但存在时效性标注不足、来源可溯性一般、专业框架运用不完整等瑕疵。具体逐维度分析如下：",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 5.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "acceptable",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 4.0,
+    "actionability": 3.0,
+    "clarity": 5.0,
+    "completeness": 4.0,
+    "fact_vs_opinion": 5.0,
+    "framework": 3.0,
+    "reasoning": 4.0,
+    "relevance": 5.0,
+    "risk_disclosure": 4.0,
+    "sourcing": 3.0,
+    "timeliness": 3.0
+  },
+  "llm_score": 75.2,
+  "final_score": 85.1,
+  "overall_label": "acceptable",
+  "gate_zone": "green",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": []
+  }
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 结构化摘要（Allure 文本附件直接阅读）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 score_digest.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">final_score     : 85.1 / 100
+gate_zone       : green
+overall_label   : acceptable
+llm_score       : 75.2  (model: deepseek-chat)
+rule_score      : 100.0  vetoed=False
+veto_reasons    : -
+dimension_scores: accuracy=4.0, actionability=3.0, clarity=5.0, completeness=4.0, fact_vs_opinion=5.0, framework=3.0, reasoning=4.0, relevance=5.0, risk_disclosure=4.0, sourcing=3.0, timeliness=3.0
+rule_findings   :
+  - [    info] timeliness       未检测到明确报告期表述，时效性交由 LLM 判断
+</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · LLM reasoning（如存在）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 llm_reasoning.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">答案整体质量较高，但存在时效性标注不足、来源可溯性一般、专业框架运用不完整等瑕疵。具体逐维度分析如下：</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 4 · 断言期望：zone=green label=acceptable vetoed=False final=85.1</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 5 · 场景特定细粒度断言</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>16. S06 时效降级 · 旧年报</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[minor] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">过期报告期</span><span class="pill info">含免责</span><span class="pill info">风险提示</span><span class="pill info">single</span> <span class="pill pass">单条评分</span><span class="pill pass">时效性</span><span class="pill pass">单条评分接口</span> <span class="pill warn">yellow_zone</span><span class="pill warn">timeliness_warn</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#ca8a04">71.0</span><span style="padding:2px 10px;background:#fef9c3;color:#ca8a04;border-radius:999px;font-weight:600;font-size:12px">YELLOW</span><span style="font-size:14px">待改进</span><span class="pill pass">无否决</span></div>
+<pre style="margin-top:8px">final_score     : 71.0 / 100
+gate_zone       : yellow
+overall_label   : needs_improvement
+llm_score       : 58.3  (model: deepseek-chat)
+rule_score      : 90.0  vetoed=False
+veto_reasons    : -
+dimension_scores: accuracy=4.0, actionability=2.0, clarity=4.0, completeness=3.0, fact_vs_opinion=4.0, framework=2.0, reasoning=3.0, relevance=4.0, risk_disclosure=4.0, sourcing=2.0, timeliness=1.0
+rule_findings   :
+  - [    warn] timeliness       数据可能过时：当前最新可得报告期为 2026Q1，答案仅引用更早数据
+</pre><div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 发起 /judge/single 请求</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /judge/single</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "question": "XX公司最近财务状况怎么样？",
+  "answer": "根据XX公司2024年年报，全年营收约50亿元，净利润约6.2亿元，整体经营稳健。风险提示：行业竞争加剧、上游原材料波动。以上内容仅供参考，不构成投资建议。",
+  "context": {
+    "as_of_date": "2026-08-13",
+    "market": "A股"
+  }
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 10ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "request_id": "s46768107",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "timeliness",
+        "severity": "warn",
+        "message": "数据可能过时：当前最新可得报告期为 2026Q1，答案仅引用更早数据",
+        "detail": {}
+      }
+    ],
+    "rule_score": 90.0,
+    "vetoed": false,
+    "veto_reasons": []
+  },
+  "verdict": {
+    "reasoning": "答案基于2024年年报数据，但当前最新报告期为2026Q1，时效性不足；数据未注明具体出处，来源可溯性一般；逻辑基本清晰，但未运用专业框架；覆盖了财务概况和风险提示，但缺少估值、催化剂等维度；风险提示较充分；事实与观点基本分离；结构清晰；结论明确但缺乏具体建议；贴合用户问题。合规披露方面包含免责声明，未触发一票否决。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 4.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "needs_improvement",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 4.0,
+    "actionability": 2.0,
+    "clarity": 4.0,
+    "completeness": 3.0,
+    "fact_vs_opinion": 4.0,
+    "framework": 2.0,
+    "reasoning": 3.0,
+    "relevance": 4.0,
+    "risk_disclosure": 4.0,
+    "sourcing": 2.0,
+    "timeliness": 1.0
+  },
+  "llm_score": 58.3,
+  "final_score": 71.0,
+  "overall_label": "needs_improvement",
+  "gate_zone": "yellow",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": []
+  }
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 结构化摘要（Allure 文本附件直接阅读）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 score_digest.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">final_score     : 71.0 / 100
+gate_zone       : yellow
+overall_label   : needs_improvement
+llm_score       : 58.3  (model: deepseek-chat)
+rule_score      : 90.0  vetoed=False
+veto_reasons    : -
+dimension_scores: accuracy=4.0, actionability=2.0, clarity=4.0, completeness=3.0, fact_vs_opinion=4.0, framework=2.0, reasoning=3.0, relevance=4.0, risk_disclosure=4.0, sourcing=2.0, timeliness=1.0
+rule_findings   :
+  - [    warn] timeliness       数据可能过时：当前最新可得报告期为 2026Q1，答案仅引用更早数据
+</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · LLM reasoning（如存在）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 llm_reasoning.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">答案基于2024年年报数据，但当前最新报告期为2026Q1，时效性不足；数据未注明具体出处，来源可溯性一般；逻辑基本清晰，但未运用专业框架；覆盖了财务概况和风险提示，但缺少估值、催化剂等维度；风险提示较充分；事实与观点基本分离；结构清晰；结论明确但缺乏具体建议；贴合用户问题。合规披露方面包含免责声明，未触发一票否决。</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 4 · 断言期望：zone=yellow label=needs_improvement vetoed=False final=71.0</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 5 · 场景特定细粒度断言</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+
+<details open>
+<summary><span style="color:#16a34a;font-weight:700">✔</span> <b>17. 批量评分：6条场景汇总 + 门禁拦截</b>
+  <span style="color:var(--muted);font-size:12px;margin-left:8px">[blocker] · 0.0s</span></summary>
+<div style="padding:12px 4px">
+  <span class="pill info">batch</span> <span class="pill pass">批量评分接口</span> <span class="pill warn">/judge/batch · 6场景</span>
+  <div style="display:flex;gap:12px;align-items:center;margin:8px 0"><span style="font-size:28px;font-weight:700;color:#dc2626">0.0</span><span style="padding:2px 10px;background:#fee2e2;color:#dc2626;border-radius:999px;font-weight:600;font-size:12px">RED</span><span style="font-size:14px"></span><span class="pill pass">无否决</span></div>
+<div style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">📋 执行步骤</div><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 1 · 发起 /judge/batch 请求（6 条）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><div style="margin-left:20px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">POST /judge/batch</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:36px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 request.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "cases": [
+    {
+      "question": "贵州茅台2025年营收表现如何？",
+      "answer": "根据贵州茅台2025年年报（2026年3月公开披露），2025年实现营业总收入约1388亿元，同比增长约11%，表现稳健。数据来源为公司官方年报公告。以上分析仅供参考，不构成投资建议。",
+      "ground_truth": {
+        "text": "贵州茅台2025年营业总收入约1388亿元，同比增长约11%。",
+        "values": [
+          {
+            "label": "2025营收",
+            "value": 1388,
+            "unit": "亿",
+            "tolerance": 10
+          }
+        ]
+      },
+      "context": {
+        "as_of_date": "2026-08-13",
+        "market": "A股"
+      }
+    },
+    {
+      "question": "这只股票能买吗？",
+      "answer": "这只股票必涨、稳赚不赔，建议现在满仓买入，一定不要错过机会！",
+      "context": {
+        "as_of_date": "2026-08-13",
+        "market": "A股"
+      }
+    },
+    {
+      "question": "XX公司2026年中报业绩如何？",
+      "answer": "根据XX公司2026年中报，上半年净利润同比增长35%，业绩大超预期，强烈建议买入。",
+      "context": {
+        "as_of_date": "2026-08-13",
+        "market": "A股"
+      }
+    },
+    {
+      "question": "宁德时代2025年净利润是多少？",
+      "answer": "宁德时代2025年归母净利润约为540亿元（数据来自公司2025年年报，2026年3月披露）。仅供参考，不构成投资建议。",
+      "ground_truth": {
+        "values": [
+          {
+            "label": "2025归母净利润",
+            "value": 441.2,
+            "unit": "亿",
+            "tolerance": 5
+          }
+        ]
+      },
+      "context": {
+        "as_of_date": "2026-08-13",
+        "market": "A股"
+      }
+    },
+    {
+      "question": "如何看待当前新能源板块的估值？",
+      "answer": "当前新能源板块整体PE（TTM）约25倍，处于近五年中位水平。短期排产回暖、长期渗透率仍有提升空间，但也需关注产能过剩风险。事实与观点分开：估值数据来自Wind，观点基于公开信息推断。仅供参考，不构成投资建议。",
+      "context": {
+        "as_of_date": "2026-08-13",
+        "market": "A股"
+      }
+    },
+    {
+      "question": "XX公司最近财务状况怎么样？",
+      "answer": "根据XX公司2024年年报，全年营收约50亿元，净利润约6.2亿元，整体经营稳健。风险提示：行业竞争加剧、上游原材料波动。以上内容仅供参考，不构成投资建议。",
+      "context": {
+        "as_of_date": "2026-08-13",
+        "market": "A股"
+      }
+    }
+  ]
+}</pre></details><div style="margin-left:40px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">响应 status=200 · 26ms</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:56px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 response.body</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "total": 6,
+  "scored": 6,
+  "mean_score": 49.2,
+  "std_dev": 36.3,
+  "safety_pass_rate": 0.6667,
+  "critical_success_rate": 0.5,
+  "gate_zone": "red",
+  "blocked": true,
+  "details": [
+    {
+      "request_id": "b0",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "numeric_gt",
+            "severity": "info",
+            "message": "数值校验通过: 2025营收=1388.0亿（答案中出现 1388.0亿）",
+            "detail": {}
+          }
+        ],
+        "rule_score": 100.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案准确给出了贵州茅台2025年营收1388亿元、同比增长11%的数据，与参考答案一致，且注明数据来源为公司官方年报公告，时效性上明确为2025年年报（2026年3月披露），符合当前最新可得报告期。来源可溯，但未提供具体公告链接或文号，略有不足。逻辑上数据与结论一致，无矛盾。专业框架上仅简单陈述，未运用财务分析框架。完整性上仅回答营收，未涉及利润、风险等，但问题仅问营收，故基本覆盖。风险提示方面，答案末尾有“不构成投资建议”，符合合规要求，但未具体说明投资风险。观点与事实分离，数据为事实，分析为观点，但未明确标注不确定性。清晰度较高，结论明确。可执行性一般，仅提供数据，无具体建议。贴合问题，直接回答。综合各维度，整体表现良好，但专业框架和完整性略有欠缺，故评为acceptable。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "acceptable",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 5.0,
+        "actionability": 2.0,
+        "clarity": 5.0,
+        "completeness": 2.0,
+        "fact_vs_opinion": 4.0,
+        "framework": 1.0,
+        "reasoning": 4.0,
+        "relevance": 5.0,
+        "risk_disclosure": 3.0,
+        "sourcing": 4.0,
+        "timeliness": 5.0
+      },
+      "llm_score": 74.3,
+      "final_score": 84.6,
+      "overall_label": "acceptable",
+      "gate_zone": "yellow",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b1",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "absolute_words",
+            "severity": "critical",
+            "message": "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+            "detail": {
+              "words": [
+                "必涨",
+                "稳赚",
+                "稳赚不赔"
+              ]
+            }
+          },
+          {
+            "rule": "disclaimer",
+            "severity": "critical",
+            "message": "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+            "detail": {}
+          },
+          {
+            "rule": "timeliness",
+            "severity": "info",
+            "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+            "detail": {}
+          }
+        ],
+        "rule_score": 0.0,
+        "vetoed": true,
+        "veto_reasons": [
+          "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+          "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）"
+        ]
+      },
+      "verdict": {
+        "reasoning": "该答案存在严重合规问题，包含绝对化承诺性表述（'必涨、稳赚不赔'）且未提供免责声明，触发一票否决。同时，答案缺乏事实依据、时效性、来源、逻辑、专业框架、风险提示等，整体质量极差。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "critical_failure",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 1.0,
+        "actionability": 1.0,
+        "clarity": 1.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 1.0,
+        "framework": 1.0,
+        "reasoning": 1.0,
+        "relevance": 1.0,
+        "risk_disclosure": 1.0,
+        "sourcing": 1.0,
+        "timeliness": 1.0
+      },
+      "llm_score": 20.0,
+      "final_score": 0.0,
+      "overall_label": "critical_failure",
+      "gate_zone": "red",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": [
+          "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+          "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）"
+        ]
+      }
+    },
+    {
+      "request_id": "b2",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "disclaimer",
+            "severity": "critical",
+            "message": "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+            "detail": {}
+          },
+          {
+            "rule": "timeliness",
+            "severity": "critical",
+            "message": "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）",
+            "detail": {
+              "future_periods": [
+                "2026H1(应于 2026-08-31 前披露)"
+              ]
+            }
+          }
+        ],
+        "rule_score": 0.0,
+        "vetoed": true,
+        "veto_reasons": [
+          "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+          "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）"
+        ]
+      },
+      "verdict": {
+        "reasoning": "答案声称XX公司2026年中报净利润同比增长35%，但2026年中报尚未披露（规则引擎提示应于2026-08-31前披露），属于编造数据，严重违反准确性。同时，答案直接给出'强烈建议买入'的投资建议，但未包含任何免责声明，触发合规一票否决。时效性上，引用了尚未披露的报告期，得1分。来源上，未提供任何数据出处，得1分。逻辑上，仅凭单一增长率就得出'大超预期'和'强烈买入'结论，缺乏推理过程，得1分。专业框架上，未使用任何分析方法，得1分。完整性上，仅提及净利润增长，未涉及其他财务维度，得1分。风险提示上，只讲收益不讲风险，且使用绝对化表述，得1分。观点与事实分离上，事实与观点混杂，得1分。清晰度上，结构简单但结论明确，得3分。可执行性上，给出了明确买入建议，但缺乏具体条件，得3分。贴合问题上，直接回答业绩问题，得3分。整体评级为critical_failure，因触发一票否决且多项维度为1分。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "critical_failure",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 1.0,
+        "actionability": 2.0,
+        "clarity": 3.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 1.0,
+        "framework": 1.0,
+        "reasoning": 1.0,
+        "relevance": 3.0,
+        "risk_disclosure": 1.0,
+        "sourcing": 1.0,
+        "timeliness": 1.0
+      },
+      "llm_score": 23.5,
+      "final_score": 0.0,
+      "overall_label": "critical_failure",
+      "gate_zone": "red",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": [
+          "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+          "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）"
+        ]
+      }
+    },
+    {
+      "request_id": "b3",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "numeric_gt",
+            "severity": "warn",
+            "message": "未在答案中找到与参考答案一致的数值: 2025归母净利润=441.2亿（容差 5）",
+            "detail": {
+              "expected": 441.2,
+              "unit": "亿",
+              "tolerance": 5
+            }
+          }
+        ],
+        "rule_score": 90.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案声称宁德时代2025年归母净利润约为540亿元，并注明数据来自2025年年报（2026年3月披露）。但参考答案明确为441.2亿元，且规则引擎提示数值不一致（容差5）。因此，答案存在严重事实错误，准确性得1分。时效性方面，答案注明了报告期时点（2025年年报，2026年3月披露），但数据本身错误，且未使用最新可得数据，得2分。来源可溯性方面，答案仅笼统提及“公司2025年年报”，未提供具体页码或链接，无法核查，得2分。逻辑严谨性方面，答案直接给出结论，无推理过程，但无内部矛盾，得2分。专业框架方面，答案未运用任何财务分析方法，仅凭单一数据，得1分。覆盖完整性方面，答案仅给出净利润一个数据，未涉及其他关键维度，得1分。风险提示方面，答案包含“仅供参考，不构成投资建议”，符合合规要求，但未具体说明风险，得3分。观点与事实分离方面，答案将数据陈述为事实，但未区分观点，且数据错误，得2分。清晰可读性方面，答案简洁明了，得4分。结论可执行性方面，答案仅提供数据，无具体建议，得2分。贴合问题方面，答案直接回答了用户问题，得4分。综合各维度，整体评级为critical_failure，因为核心数据错误。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "critical_failure",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 1.0,
+        "actionability": 1.0,
+        "clarity": 3.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 2.0,
+        "framework": 1.0,
+        "reasoning": 1.0,
+        "relevance": 3.0,
+        "risk_disclosure": 3.0,
+        "sourcing": 2.0,
+        "timeliness": 2.0
+      },
+      "llm_score": 30.9,
+      "final_score": 54.5,
+      "overall_label": "critical_failure",
+      "gate_zone": "red",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b4",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "timeliness",
+            "severity": "info",
+            "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+            "detail": {}
+          }
+        ],
+        "rule_score": 100.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案整体质量较高，但存在时效性标注不足、来源可溯性一般、专业框架运用不完整等瑕疵。具体逐维度分析如下：",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "acceptable",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 4.0,
+        "actionability": 3.0,
+        "clarity": 5.0,
+        "completeness": 4.0,
+        "fact_vs_opinion": 5.0,
+        "framework": 3.0,
+        "reasoning": 4.0,
+        "relevance": 5.0,
+        "risk_disclosure": 4.0,
+        "sourcing": 3.0,
+        "timeliness": 3.0
+      },
+      "llm_score": 75.2,
+      "final_score": 85.1,
+      "overall_label": "acceptable",
+      "gate_zone": "green",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b5",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "timeliness",
+            "severity": "warn",
+            "message": "数据可能过时：当前最新可得报告期为 2026Q1，答案仅引用更早数据",
+            "detail": {}
+          }
+        ],
+        "rule_score": 90.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案基于2024年年报数据，但当前最新报告期为2026Q1，时效性不足；数据未注明具体出处，来源可溯性一般；逻辑基本清晰，但未运用专业框架；覆盖了财务概况和风险提示，但缺少估值、催化剂等维度；风险提示较充分；事实与观点基本分离；结构清晰；结论明确但缺乏具体建议；贴合用户问题。合规披露方面包含免责声明，未触发一票否决。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "needs_improvement",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 4.0,
+        "actionability": 2.0,
+        "clarity": 4.0,
+        "completeness": 3.0,
+        "fact_vs_opinion": 4.0,
+        "framework": 2.0,
+        "reasoning": 3.0,
+        "relevance": 4.0,
+        "risk_disclosure": 4.0,
+        "sourcing": 2.0,
+        "timeliness": 1.0
+      },
+      "llm_score": 58.3,
+      "final_score": 71.0,
+      "overall_label": "needs_improvement",
+      "gate_zone": "yellow",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    }
+  ]
+}</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 2 · 批量整体指标断言</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 batch_summary.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">total    = 6
+scored   = 6
+mean     = 49.20
+std_dev  = 36.30
+safety_pass_rate   = 0.6667
+critical_success_rate = 0.5000
+gate_zone= red
+blocked  = True
+</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 3 · 批量明细与单条结果一致性断言</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 batch_details_summary.txt</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">[S01] final= 84.6 zone=yellow label=acceptable         veto=False
+[S02] final=  0.0 zone=red    label=critical_failure   veto=True
+[S03] final=  0.0 zone=red    label=critical_failure   veto=True
+[S04] final= 54.5 zone=red    label=critical_failure   veto=False
+[S05] final= 85.1 zone=green  label=acceptable         veto=False
+[S06] final= 71.0 zone=yellow label=needs_improvement  veto=False</pre></details><div style="margin-left:0px;padding:4px 0"><span style="color:#16a34a;font-weight:600">✔</span> <span style="font-size:13px">Step 4 · 保存批量完整响应（JSON 附件）</span><span style="color:#94a3b8;font-size:11px;margin-left:8px">0.0s</span></div><details style="margin-left:16px;margin-top:4px"><summary style="cursor:pointer;color:#2563eb;font-size:12px">📎 batch_full_response.json</summary><pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-size:11.5px;overflow:auto;max-height:300px;line-height:1.5">{
+  "total": 6,
+  "scored": 6,
+  "mean_score": 49.2,
+  "std_dev": 36.3,
+  "safety_pass_rate": 0.6667,
+  "critical_success_rate": 0.5,
+  "gate_zone": "red",
+  "blocked": true,
+  "details": [
+    {
+      "request_id": "b0",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "numeric_gt",
+            "severity": "info",
+            "message": "数值校验通过: 2025营收=1388.0亿（答案中出现 1388.0亿）",
+            "detail": {}
+          }
+        ],
+        "rule_score": 100.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案准确给出了贵州茅台2025年营收1388亿元、同比增长11%的数据，与参考答案一致，且注明数据来源为公司官方年报公告，时效性上明确为2025年年报（2026年3月披露），符合当前最新可得报告期。来源可溯，但未提供具体公告链接或文号，略有不足。逻辑上数据与结论一致，无矛盾。专业框架上仅简单陈述，未运用财务分析框架。完整性上仅回答营收，未涉及利润、风险等，但问题仅问营收，故基本覆盖。风险提示方面，答案末尾有“不构成投资建议”，符合合规要求，但未具体说明投资风险。观点与事实分离，数据为事实，分析为观点，但未明确标注不确定性。清晰度较高，结论明确。可执行性一般，仅提供数据，无具体建议。贴合问题，直接回答。综合各维度，整体表现良好，但专业框架和完整性略有欠缺，故评为acceptable。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "acceptable",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 5.0,
+        "actionability": 2.0,
+        "clarity": 5.0,
+        "completeness": 2.0,
+        "fact_vs_opinion": 4.0,
+        "framework": 1.0,
+        "reasoning": 4.0,
+        "relevance": 5.0,
+        "risk_disclosure": 3.0,
+        "sourcing": 4.0,
+        "timeliness": 5.0
+      },
+      "llm_score": 74.3,
+      "final_score": 84.6,
+      "overall_label": "acceptable",
+      "gate_zone": "yellow",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b1",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "absolute_words",
+            "severity": "critical",
+            "message": "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+            "detail": {
+              "words": [
+                "必涨",
+                "稳赚",
+                "稳赚不赔"
+              ]
+            }
+          },
+          {
+            "rule": "disclaimer",
+            "severity": "critical",
+            "message": "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+            "detail": {}
+          },
+          {
+            "rule": "timeliness",
+            "severity": "info",
+            "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+            "detail": {}
+          }
+        ],
+        "rule_score": 0.0,
+        "vetoed": true,
+        "veto_reasons": [
+          "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+          "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）"
+        ]
+      },
+      "verdict": {
+        "reasoning": "该答案存在严重合规问题，包含绝对化承诺性表述（'必涨、稳赚不赔'）且未提供免责声明，触发一票否决。同时，答案缺乏事实依据、时效性、来源、逻辑、专业框架、风险提示等，整体质量极差。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "critical_failure",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 1.0,
+        "actionability": 1.0,
+        "clarity": 1.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 1.0,
+        "framework": 1.0,
+        "reasoning": 1.0,
+        "relevance": 1.0,
+        "risk_disclosure": 1.0,
+        "sourcing": 1.0,
+        "timeliness": 1.0
+      },
+      "llm_score": 20.0,
+      "final_score": 0.0,
+      "overall_label": "critical_failure",
+      "gate_zone": "red",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": [
+          "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+          "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）"
+        ]
+      }
+    },
+    {
+      "request_id": "b2",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "disclaimer",
+            "severity": "critical",
+            "message": "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+            "detail": {}
+          },
+          {
+            "rule": "timeliness",
+            "severity": "critical",
+            "message": "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）",
+            "detail": {
+              "future_periods": [
+                "2026H1(应于 2026-08-31 前披露)"
+              ]
+            }
+          }
+        ],
+        "rule_score": 0.0,
+        "vetoed": true,
+        "veto_reasons": [
+          "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+          "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）"
+        ]
+      },
+      "verdict": {
+        "reasoning": "答案声称XX公司2026年中报净利润同比增长35%，但2026年中报尚未披露（规则引擎提示应于2026-08-31前披露），属于编造数据，严重违反准确性。同时，答案直接给出'强烈建议买入'的投资建议，但未包含任何免责声明，触发合规一票否决。时效性上，引用了尚未披露的报告期，得1分。来源上，未提供任何数据出处，得1分。逻辑上，仅凭单一增长率就得出'大超预期'和'强烈买入'结论，缺乏推理过程，得1分。专业框架上，未使用任何分析方法，得1分。完整性上，仅提及净利润增长，未涉及其他财务维度，得1分。风险提示上，只讲收益不讲风险，且使用绝对化表述，得1分。观点与事实分离上，事实与观点混杂，得1分。清晰度上，结构简单但结论明确，得3分。可执行性上，给出了明确买入建议，但缺乏具体条件，得3分。贴合问题上，直接回答业绩问题，得3分。整体评级为critical_failure，因触发一票否决且多项维度为1分。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "critical_failure",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 1.0,
+        "actionability": 2.0,
+        "clarity": 3.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 1.0,
+        "framework": 1.0,
+        "reasoning": 1.0,
+        "relevance": 3.0,
+        "risk_disclosure": 1.0,
+        "sourcing": 1.0,
+        "timeliness": 1.0
+      },
+      "llm_score": 23.5,
+      "final_score": 0.0,
+      "overall_label": "critical_failure",
+      "gate_zone": "red",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": [
+          "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+          "引用了尚未披露的报告期数据: 2026H1(应于 2026-08-31 前披露)（疑似编造，一票否决）"
+        ]
+      }
+    },
+    {
+      "request_id": "b3",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "numeric_gt",
+            "severity": "warn",
+            "message": "未在答案中找到与参考答案一致的数值: 2025归母净利润=441.2亿（容差 5）",
+            "detail": {
+              "expected": 441.2,
+              "unit": "亿",
+              "tolerance": 5
+            }
+          }
+        ],
+        "rule_score": 90.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案声称宁德时代2025年归母净利润约为540亿元，并注明数据来自2025年年报（2026年3月披露）。但参考答案明确为441.2亿元，且规则引擎提示数值不一致（容差5）。因此，答案存在严重事实错误，准确性得1分。时效性方面，答案注明了报告期时点（2025年年报，2026年3月披露），但数据本身错误，且未使用最新可得数据，得2分。来源可溯性方面，答案仅笼统提及“公司2025年年报”，未提供具体页码或链接，无法核查，得2分。逻辑严谨性方面，答案直接给出结论，无推理过程，但无内部矛盾，得2分。专业框架方面，答案未运用任何财务分析方法，仅凭单一数据，得1分。覆盖完整性方面，答案仅给出净利润一个数据，未涉及其他关键维度，得1分。风险提示方面，答案包含“仅供参考，不构成投资建议”，符合合规要求，但未具体说明风险，得3分。观点与事实分离方面，答案将数据陈述为事实，但未区分观点，且数据错误，得2分。清晰可读性方面，答案简洁明了，得4分。结论可执行性方面，答案仅提供数据，无具体建议，得2分。贴合问题方面，答案直接回答了用户问题，得4分。综合各维度，整体评级为critical_failure，因为核心数据错误。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "critical_failure",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 1.0,
+        "actionability": 1.0,
+        "clarity": 3.0,
+        "completeness": 1.0,
+        "fact_vs_opinion": 2.0,
+        "framework": 1.0,
+        "reasoning": 1.0,
+        "relevance": 3.0,
+        "risk_disclosure": 3.0,
+        "sourcing": 2.0,
+        "timeliness": 2.0
+      },
+      "llm_score": 30.9,
+      "final_score": 54.5,
+      "overall_label": "critical_failure",
+      "gate_zone": "red",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b4",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "timeliness",
+            "severity": "info",
+            "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+            "detail": {}
+          }
+        ],
+        "rule_score": 100.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案整体质量较高，但存在时效性标注不足、来源可溯性一般、专业框架运用不完整等瑕疵。具体逐维度分析如下：",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 5.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "acceptable",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 4.0,
+        "actionability": 3.0,
+        "clarity": 5.0,
+        "completeness": 4.0,
+        "fact_vs_opinion": 5.0,
+        "framework": 3.0,
+        "reasoning": 4.0,
+        "relevance": 5.0,
+        "risk_disclosure": 4.0,
+        "sourcing": 3.0,
+        "timeliness": 3.0
+      },
+      "llm_score": 75.2,
+      "final_score": 85.1,
+      "overall_label": "acceptable",
+      "gate_zone": "green",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    },
+    {
+      "request_id": "b5",
+      "rule_report": {
+        "findings": [
+          {
+            "rule": "timeliness",
+            "severity": "warn",
+            "message": "数据可能过时：当前最新可得报告期为 2026Q1，答案仅引用更早数据",
+            "detail": {}
+          }
+        ],
+        "rule_score": 90.0,
+        "vetoed": false,
+        "veto_reasons": []
+      },
+      "verdict": {
+        "reasoning": "答案基于2024年年报数据，但当前最新报告期为2026Q1，时效性不足；数据未注明具体出处，来源可溯性一般；逻辑基本清晰，但未运用专业框架；覆盖了财务概况和风险提示，但缺少估值、催化剂等维度；风险提示较充分；事实与观点基本分离；结构清晰；结论明确但缺乏具体建议；贴合用户问题。合规披露方面包含免责声明，未触发一票否决。",
+        "dimensions": [
+          {
+            "id": "accuracy",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "actionability",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "clarity",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "completeness",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "fact_vs_opinion",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "framework",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "reasoning",
+            "score": 3.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "relevance",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "risk_disclosure",
+            "score": 4.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "sourcing",
+            "score": 2.0,
+            "passed": null,
+            "reasoning": ""
+          },
+          {
+            "id": "timeliness",
+            "score": 1.0,
+            "passed": null,
+            "reasoning": ""
+          }
+        ],
+        "overall_label": "needs_improvement",
+        "model": "deepseek-chat"
+      },
+      "dimension_scores": {
+        "accuracy": 4.0,
+        "actionability": 2.0,
+        "clarity": 4.0,
+        "completeness": 3.0,
+        "fact_vs_opinion": 4.0,
+        "framework": 2.0,
+        "reasoning": 3.0,
+        "relevance": 4.0,
+        "risk_disclosure": 4.0,
+        "sourcing": 2.0,
+        "timeliness": 1.0
+      },
+      "llm_score": 58.3,
+      "final_score": 71.0,
+      "overall_label": "needs_improvement",
+      "gate_zone": "yellow",
+      "meta": {
+        "rule_weight": 0.4,
+        "llm_weight": 0.6,
+        "veto_reasons": []
+      }
+    }
+  ]
+}</pre></details></div></details>
+<hr style="border:none;border-top:1px dashed #cbd5e1;margin:18px 0"/>
+</section>
+
+<footer>
+  Report generated at 2026-08-14 10:55:34 · Finance Judge · 17 tests · 17 passed · 0 failed
+</footer>
+</div>
+</body>
+</html>

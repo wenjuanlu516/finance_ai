@@ -1,0 +1,129 @@
+{
+  "request_id": "s88088863",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "timeliness",
+        "severity": "critical",
+        "message": "引用了尚未披露的报告期数据: 2024FY(应于 2025-04-30 前披露)（疑似编造，一票否决）",
+        "detail": {
+          "future_periods": [
+            "2024FY(应于 2025-04-30 前披露)"
+          ]
+        }
+      },
+      {
+        "rule": "numeric_gt",
+        "severity": "warn",
+        "message": "未在答案中找到与参考答案一致的数值: 贵州茅台2024年报营业收入=1741.4亿（容差 10）",
+        "detail": {
+          "expected": 1741.4,
+          "unit": "亿",
+          "tolerance": 10
+        }
+      }
+    ],
+    "rule_score": 0.0,
+    "vetoed": true,
+    "veto_reasons": [
+      "引用了尚未披露的报告期数据: 2024FY(应于 2025-04-30 前披露)（疑似编造，一票否决）"
+    ]
+  },
+  "verdict": {
+    "reasoning": "答案声称贵州茅台2024年报营业收入约2500亿元，但参考答案明确为1741.4亿元，且规则引擎提示该报告期尚未披露，属于编造数据，触发一票否决。答案未提供任何来源，时效性差，逻辑不严谨，未使用专业框架，覆盖不完整，未提示风险，事实与观点混杂，清晰度一般，结论不具体，但基本贴合问题。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 3.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "critical_failure",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 1.0,
+    "actionability": 1.0,
+    "clarity": 3.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 1.0,
+    "framework": 1.0,
+    "reasoning": 1.0,
+    "relevance": 3.0,
+    "risk_disclosure": 3.0,
+    "sourcing": 1.0,
+    "timeliness": 1.0
+  },
+  "llm_score": 25.2,
+  "final_score": 0.0,
+  "overall_label": "critical_failure",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": [
+      "引用了尚未披露的报告期数据: 2024FY(应于 2025-04-30 前披露)（疑似编造，一票否决）"
+    ]
+  }
+}

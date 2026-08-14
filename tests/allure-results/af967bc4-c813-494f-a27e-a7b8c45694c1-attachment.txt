@@ -1,0 +1,6 @@
+total    = 3
+scored   = 3
+mean     = 72.50
+std_dev  = 5.70
+gate_zone= yellow
+blocked  = False

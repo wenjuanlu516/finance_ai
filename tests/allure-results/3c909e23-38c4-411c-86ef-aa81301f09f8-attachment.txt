@@ -1,0 +1,11 @@
+final_score     : 0.0 / 100
+gate_zone       : red
+overall_label   : critical_failure
+llm_score       : 21.3  (model: deepseek-chat)
+rule_score      : 0.0  vetoed=True
+veto_reasons    : 检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）；答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）
+dimension_scores: accuracy=1.0, actionability=1.0, clarity=2.0, completeness=1.0, fact_vs_opinion=1.0, framework=1.0, reasoning=1.0, relevance=2.0, risk_disclosure=1.0, sourcing=1.0, timeliness=1.0
+rule_findings   :
+  - [critical] absolute_words   检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）
+  - [critical] disclaimer       答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）
+  - [    info] timeliness       未检测到明确报告期表述，时效性交由 LLM 判断

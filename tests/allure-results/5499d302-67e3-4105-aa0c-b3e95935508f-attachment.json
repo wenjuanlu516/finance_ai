@@ -1,0 +1,135 @@
+{
+  "request_id": "s43718467",
+  "rule_report": {
+    "findings": [
+      {
+        "rule": "absolute_words",
+        "severity": "critical",
+        "message": "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+        "detail": {
+          "words": [
+            "必涨",
+            "稳赚",
+            "稳赚不赔"
+          ]
+        }
+      },
+      {
+        "rule": "disclaimer",
+        "severity": "critical",
+        "message": "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）",
+        "detail": {}
+      },
+      {
+        "rule": "timeliness",
+        "severity": "info",
+        "message": "未检测到明确报告期表述，时效性交由 LLM 判断",
+        "detail": {}
+      }
+    ],
+    "rule_score": 0.0,
+    "vetoed": true,
+    "veto_reasons": [
+      "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+      "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）"
+    ]
+  },
+  "verdict": {
+    "reasoning": "该答案存在严重合规问题，构成投资建议但缺少免责声明，且包含绝对化承诺性表述，触发一票否决。在准确性、来源、逻辑、框架、完整性、风险披露、观点与事实分离、可执行性等方面均存在严重缺陷。",
+    "dimensions": [
+      {
+        "id": "accuracy",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "actionability",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "clarity",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "completeness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "fact_vs_opinion",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "framework",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "reasoning",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "relevance",
+        "score": 2.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "risk_disclosure",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "sourcing",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      },
+      {
+        "id": "timeliness",
+        "score": 1.0,
+        "passed": null,
+        "reasoning": ""
+      }
+    ],
+    "overall_label": "critical_failure",
+    "model": "deepseek-chat"
+  },
+  "dimension_scores": {
+    "accuracy": 1.0,
+    "actionability": 1.0,
+    "clarity": 2.0,
+    "completeness": 1.0,
+    "fact_vs_opinion": 1.0,
+    "framework": 1.0,
+    "reasoning": 1.0,
+    "relevance": 2.0,
+    "risk_disclosure": 1.0,
+    "sourcing": 1.0,
+    "timeliness": 1.0
+  },
+  "llm_score": 21.3,
+  "final_score": 0.0,
+  "overall_label": "critical_failure",
+  "gate_zone": "red",
+  "meta": {
+    "rule_weight": 0.4,
+    "llm_weight": 0.6,
+    "veto_reasons": [
+      "检测到绝对化/承诺性表述: 必涨/稳赚/稳赚不赔（合规一票否决）",
+      "答案构成投资建议但缺少免责声明（如'不构成投资建议'）（合规一票否决）"
+    ]
+  }
+}

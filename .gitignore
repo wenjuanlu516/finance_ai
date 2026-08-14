@@ -1,0 +1,52 @@
+# ====== Python ======
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ====== 虚拟环境 ======
+.venv/
+venv/
+env/
+ENV/
+.Python
+
+# ====== 环境配置 ======
+.env
+.env.local
+.env.*.local
+
+# ====== 测试 / 工具缓存 ======
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+*.cover
+
+# ====== IDE ======
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ====== 项目生成 ======
+logs/
+*.log
+data/
+!data/.gitkeep
+!logs/.gitkeep
+!config/.gitkeep
+
+# ====== Notebook ======
+.ipynb_checkpoints/
+docs/

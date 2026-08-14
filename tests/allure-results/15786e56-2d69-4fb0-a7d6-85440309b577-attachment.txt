@@ -1,0 +1,9 @@
+final_score     : 68.9 / 100
+gate_zone       : red
+overall_label   : needs_improvement
+llm_score       : 54.8  (model: deepseek-chat)
+rule_score      : 90.0  vetoed=False
+veto_reasons    : -
+dimension_scores: accuracy=4.0, actionability=2.0, clarity=5.0, completeness=2.0, fact_vs_opinion=4.0, framework=1.0, reasoning=3.0, relevance=4.0, risk_disclosure=4.0, sourcing=2.0, timeliness=1.0
+rule_findings   :
+  - [    warn] timeliness       数据可能过时：当前最新可得报告期为 2026Q1，答案仅引用更早数据
